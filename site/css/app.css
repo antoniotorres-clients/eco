@@ -55,12 +55,10 @@ body.locked > :not(#gate) { display: none !important; }
   background-color: #e1e8da; /* the grain is in index.html: stylesheets load nothing */
 }
 .gate.out { opacity: 0; pointer-events: none; }
-/* The drawing appears from left to right: a window slides in while the drawing inside slides back, so the lines stay
+/* The route appears from left to right: a window slides in while the drawing inside slides back, so the lines stay
    still. Only transforms, which run smoothly while the page starts behind. Then the route keeps walking. */
 .land { position: fixed; inset: 0; width: 100vw; overflow: hidden; animation: reveal 1.6s ease-in-out backwards; }
 .land svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--soil); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: still 1.6s ease-in-out backwards; }
-.land svg > path { opacity: .3; }
-.land svg > .index { opacity: .5; stroke-width: 2.4; }
 .land svg > .transect { opacity: .85; stroke: var(--accent-dk); stroke-width: 2.4; stroke-dasharray: 8 10; animation: march 1.2s linear infinite; }
 .land circle { fill: var(--accent); stroke: #fff; stroke-width: 2; }
 .gatebox { position: relative; width: min(340px, 100%); margin: auto; }
