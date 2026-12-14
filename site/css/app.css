@@ -55,18 +55,14 @@ body.locked > :not(#gate) { display: none !important; }
   background-color: #e1e8da; /* the grain is in index.html: stylesheets load nothing */
 }
 .gate.out { opacity: 0; pointer-events: none; }
-/* The plan appears from left to right: a window slides in while the drawing inside slides back, so the lines stay
-   still. Only transforms, which run smoothly while the page starts behind. Then the people keep walking in. */
+/* The drawing appears from left to right: a window slides in while the drawing inside slides back, so the lines stay
+   still. Only transforms, which run smoothly while the page starts behind. Then the route keeps walking. */
 .land { position: fixed; inset: 0; width: 100vw; overflow: hidden; animation: reveal 1.6s ease-in-out backwards; }
 .land svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--soil); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: still 1.6s ease-in-out backwards; }
 .land svg > path { opacity: .3; }
-.land svg > .tree { opacity: .26; }
-.land .tree circle { fill: none; }
-.land svg > .stand { opacity: .26; stroke-width: 1.5; }
-.land svg > .hall { opacity: .6; stroke-width: 2.6; }
-.land svg > .flow { opacity: .85; stroke: var(--accent-dk); stroke-width: 2.4; stroke-dasharray: 2 13; animation: walk 1.1s linear infinite; }
-.land .counter circle { fill: var(--accent); stroke: #fff; stroke-width: 2; }
-.land .counter path { stroke: var(--accent-dk); stroke-width: 2.2; opacity: .8; }
+.land svg > .index { opacity: .5; stroke-width: 2.4; }
+.land svg > .transect { opacity: .85; stroke: var(--accent-dk); stroke-width: 2.4; stroke-dasharray: 8 10; animation: march 1.2s linear infinite; }
+.land circle { fill: var(--accent); stroke: #fff; stroke-width: 2; }
 .gatebox { position: relative; width: min(340px, 100%); margin: auto; }
 .gatename { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 0 14px; font-size: 40px; font-weight: 300; line-height: 1.2; letter-spacing: -.01em; animation: at-rise .8s var(--at-ease) backwards; }
 .gatename i, .brand i { border-radius: 50%; background: var(--at-dot); outline: 1px solid var(--at-dot-line); flex: none; }
@@ -87,6 +83,7 @@ body.locked > :not(#gate) { display: none !important; }
 @keyframes still { from { transform: translateX(100%); } }
 @keyframes appear { from { opacity: 0; } }
 @keyframes walk { to { stroke-dashoffset: -15; } }
+@keyframes march { to { stroke-dashoffset: -18; } }
 
 /* the way into the demo (visit.js), under the login */
 .gatedemo { width: fit-content; margin: 14px auto 4px; padding: 2px 10px; text-align: center; font-size: 14px; background: #e1e8da; } /* clear of the drawing behind */
