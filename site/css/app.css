@@ -90,7 +90,9 @@ body.locked > :not(#gate) { display: none !important; }
 .gatelang { display: flex; gap: 2px; }
 .gatelang .textbtn { min-width: 36px; min-height: 36px; font-size: 12px; letter-spacing: .1em; text-decoration: none; color: var(--ink-2); }
 .gatelang [aria-pressed="true"] { font-weight: 700; color: var(--ink); }
-.gate.still, .gate.still * { animation: none !important; transition: none !important; } /* the language was just changed (i18n.js) */
+/* The language was just changed (i18n.js): the splash shows at once. The words under the name turn again from the
+   first turn, else the word leaving would stay on screen. */
+.gate.still, .gate.still *:not(.at-turn.turned > *) { animation: none !important; transition: none !important; }
 .gate.still.out { transition: opacity .2s !important; }
 
 /* header */
