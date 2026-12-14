@@ -3,7 +3,7 @@
 export const EN = {
   /* ---------- index.html: splash, login, header ---------- */
   'Idioma': 'Language',
-  'Eventos em quase tempo real': 'Events in near real time',
+  'Comunicação e dados em tempo real': 'Communication and data in real time',
   'lotação': 'occupancy',
   'entradas e saídas': 'entries and exits',
   'alertas': 'alerts',

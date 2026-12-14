@@ -1,6 +1,6 @@
 # CLAUDE.md - Eco Viewer
 
-Client demo of near-real-time event counting and occupancy from Eco-Counter counters, published at
+Client demo of real-time event counting and occupancy from Eco-Counter counters, published at
 `antoniotorres.eu/eco-viewer` next to Field Viewer and Bici Viewer (repository `kobo-viewer`). See `README.md` for the
 layout, commands and deploy steps. This repository is public and holds code only: every number on the page is invented.
 

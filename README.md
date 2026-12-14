@@ -1,6 +1,6 @@
 # Eco Viewer
 
-A client demo of near-real-time event counting and occupancy, published at `https://antoniotorres.eu/eco-viewer/`,
+A client demo of real-time event counting and occupancy, published at `https://antoniotorres.eu/eco-viewer/`,
 next to Field Viewer and Bici Viewer. It shows what a fair or exhibition organiser could see today, with little
 effort, from Eco-Counter counters read through the Eco-Visio API v2: people inside against capacity, arrival pace,
 the day curve with the transmission delay, alerts, per-door counts, travel modes, bicycle parking and individual
