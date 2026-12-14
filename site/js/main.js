@@ -400,14 +400,31 @@ function wire() {
   document.querySelectorAll('main > section.block').forEach((s) => seen.observe(s));
 }
 
-enter((gone) => {
+// The demo's visit (visit.js) talks about the day at 17:05, when the afternoon's alerts are on the list and Porta Sul
+// has sent nothing since 16:09. It holds the clock there, with the default send interval, and lets it run at the end.
+const VISIT_AT = at(17, 5);
+const visitClock = {
+  stop() {
+    $('#interval').value = String(INTERVAL);
+    setSpeed(SPEED);
+    reset(VISIT_AT, INTERVAL);
+    setPaused(true);
+  },
+  run() {
+    lastTick = performance.now();
+    setPaused(false);
+  },
+};
+
+enter((gone, demo) => {
   wire();
   setSpeed(SPEED);
   reset(START_AT);
   setPaused(true);
+  if (demo) import('./visit.js').then((v) => v.prepareDemo(gone, visitClock));
   gone.then(() => {
     lastTick = performance.now();
-    setPaused(false);
+    if (!demo) setPaused(false);
     setInterval(tick, 250);
   });
 });

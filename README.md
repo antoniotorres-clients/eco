@@ -22,6 +22,7 @@ The idea, the API analysis and its open questions live in the local `eco` reposi
 | `site/js/main.js` | The demo clock and the drawing of every section |
 | `site/js/charts.js` | SVG charts, the venue plan, tooltips and keyboard hover |
 | `site/js/gate.js`, `login.js`, `config.js` | Splash and login screen; only a salted hash of the login is committed |
+| `site/js/visit.js` | The demo for visitors without the login: "Vê a demonstração" opens the dashboard with a guided visit |
 | `site/css/app.css` | The Field Viewer visual system, in green |
 | `site/vendor/lato/` | Lato v25, unmodified files under the SIL OFL, so the page contacts no third party |
 | `worker/site.js` | Cloudflare Worker that serves the GitHub Pages files at `antoniotorres.eu/eco-viewer` |
@@ -45,12 +46,16 @@ No dependencies to install: Node 22 runs the tests.
    `site/` to `https://antoniotorres-clients.github.io/eco-viewer/`.
 2. Cloudflare, zone `antoniotorres.eu`: Workers and Pages, create a Worker (for example `eco-viewer-site`), paste
    `worker/site.js`, deploy. Then add two routes to it: `antoniotorres.eu/eco-viewer` and `antoniotorres.eu/eco-viewer/*`.
-3. Check `https://antoniotorres.eu/eco-viewer/`: the splash, the login, then the dashboard.
+3. Check `https://antoniotorres.eu/eco-viewer/`: the splash, the login, then the dashboard; and "Vê a demonstração", which
+   opens the dashboard with the guided visit.
 
 The GitHub Pages address moves visitors on to `antoniotorres.eu/eco-viewer/` (script `address` in `index.html`), so
 set up the Worker route right after the first deploy.
 
 ## Login
+
+Who has no login can open the demo from the login screen: the same dashboard, with a guided visit that holds the
+clock at 17:05 and lets it run at the end. Nothing is remembered, so a reload asks again.
 
 The login screen keeps passers-by out and nothing more: the code is public and the check runs in the browser. Only a
 salted PBKDF2 hash is committed. To change the login, run `node tools/login-hash.mjs`, paste the output into
