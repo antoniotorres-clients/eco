@@ -24,13 +24,14 @@ function clear(ms) {
   });
 }
 
-// Runs start(gone) once the visitor is in. The page starts behind the splash, so the splash delays nothing; "gone" is
-// for what must wait for it. The browser remembers the hash, so new credentials ask everyone again.
+// Runs start(gone, demo) once the visitor is in. The page starts behind the splash, so the splash delays nothing;
+// "gone" is for what must wait for it. The browser remembers the hash, so new credentials ask everyone again. "demo"
+// is true for who came in through "Vê a demonstração": nothing is remembered, and a reload asks again.
 export function enter(start) {
-  const open = (ms) => {
+  const open = (ms, demo = false) => {
     document.body.classList.remove('locked');
     const gone = clear(ms);
-    start(gone);
+    start(gone, demo);
     return gone;
   };
   let saved = null;
@@ -62,6 +63,12 @@ export function enter(start) {
     error.hidden = false;
     button.disabled = false;
     $('#gatePass').select();
+  });
+  $('#gateDemo').addEventListener('click', (e) => {
+    e.stopPropagation(); // a click on the splash closes it
+    if ($('#gateBtn').disabled) return;
+    $('#gateBtn').disabled = true;
+    open(0, true);
   });
   $('#gate').classList.add('ask');
   $('#gateUser').focus();
