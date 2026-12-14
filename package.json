@@ -1,0 +1,13 @@
+{
+  "name": "eco-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Eco Viewer: a client demo of near-real-time event counting and occupancy from Eco-Counter counters",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node tests/smoke.mjs && node --test \"tests/*.test.mjs\""
+  }
+}

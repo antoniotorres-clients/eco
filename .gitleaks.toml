@@ -1,0 +1,4 @@
+title = "eco-viewer gitleaks config"
+
+[extend]
+useDefault = true

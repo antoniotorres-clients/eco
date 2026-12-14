@@ -1,0 +1,57 @@
+# Eco Viewer
+
+A client demo of near-real-time event counting and occupancy, published at `https://antoniotorres.eu/eco-viewer/`,
+next to Field Viewer and Bici Viewer. It shows what a fair or exhibition organiser could see today, with little
+effort, from Eco-Counter counters read through the Eco-Visio API v2: people inside against capacity, arrival pace,
+the day curve with the transmission delay, alerts, per-door counts, travel modes, bicycle parking and individual
+passages.
+
+Everything on the page is invented: the fair, the doors and every number. A seeded simulation replays one Saturday
+with an accelerated clock, and the page computes everything only from the data the counters have "sent" so far.
+The page never calls the Eco-Visio API.
+
+The idea, the API analysis and its open questions live in the local `eco` repository
+(`ideas/event-monitoring/`).
+
+## Layout
+
+| Path | What |
+|---|---|
+| `site/index.html` | The page: splash and login, then the dashboard (Portuguese, pt-PT) |
+| `site/js/sim.js` | The invented day and the monitor that replays it from the counters' sends (pure, tested) |
+| `site/js/main.js` | The demo clock and the drawing of every section |
+| `site/js/charts.js` | SVG charts, the venue plan, tooltips and keyboard hover |
+| `site/js/gate.js`, `login.js`, `config.js` | Splash and login screen; only a salted hash of the login is committed |
+| `site/css/app.css` | The Field Viewer visual system, in green |
+| `site/vendor/lato/` | Lato v25, unmodified files under the SIL OFL, so the page contacts no third party |
+| `worker/site.js` | Cloudflare Worker that serves the GitHub Pages files at `antoniotorres.eu/eco-viewer` |
+| `tools/login-hash.mjs` | Prints a new login hash |
+| `tests/` | Smoke test and unit tests (`node --test`) |
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm test` | Smoke test (page, every script parses, no plain login), then the unit tests |
+| `python -m http.server 8765 --bind 127.0.0.1 -d site` | Serves the page at `http://127.0.0.1:8765/` |
+| `node tools/login-hash.mjs` | Asks for a user and a password and prints the `LOGIN` block for `site/js/config.js` |
+
+No dependencies to install: Node 22 runs the tests.
+
+## Deploy
+
+1. GitHub: repository `antoniotorres-clients/eco-viewer`, public (Pages on the Free plan needs it; the repository holds
+   no data or secrets). Settings, Pages, Source: GitHub Actions. A push to `main` runs `deploy.yml`, which publishes
+   `site/` to `https://antoniotorres-clients.github.io/eco-viewer/`.
+2. Cloudflare, zone `antoniotorres.eu`: Workers and Pages, create a Worker (for example `eco-viewer-site`), paste
+   `worker/site.js`, deploy. Then add two routes to it: `antoniotorres.eu/eco-viewer` and `antoniotorres.eu/eco-viewer/*`.
+3. Check `https://antoniotorres.eu/eco-viewer/`: the splash, the login, then the dashboard.
+
+The GitHub Pages address moves visitors on to `antoniotorres.eu/eco-viewer/` (script `address` in `index.html`), so
+set up the Worker route right after the first deploy.
+
+## Login
+
+The login screen keeps passers-by out and nothing more: the code is public and the check runs in the browser. Only a
+salted PBKDF2 hash is committed. To change the login, run `node tools/login-hash.mjs`, paste the output into
+`site/js/config.js` and deploy; every browser is then asked again.

@@ -1,0 +1,74 @@
+// The splash, shown on every load, and the login screen that is part of it (as in Field Viewer and Bici Viewer).
+// The login keeps passers-by out of the demo, and nothing more: this code is public and runs in the visitor's browser,
+// so it can be bypassed. There is no data behind it: every number on the page is invented.
+import { LOGIN } from './config.js';
+import { digest } from './login.js';
+
+const KEY = 'eco.login';
+const SPLASH = 2100; // ms on screen for who is already in: the drawing in app.css takes about as long
+const FADE = 450; // as .gate in app.css
+const $ = (s) => document.querySelector(s);
+
+// Takes the splash away after some time, or at once on a click or key. Resolves when it is gone.
+function clear(ms) {
+  return new Promise((gone) => {
+    const out = () => {
+      clearTimeout(timer);
+      removeEventListener('keydown', out);
+      $('#gate').classList.add('out');
+      setTimeout(() => { $('#gate').hidden = true; gone(); }, FADE);
+    };
+    const timer = setTimeout(out, ms);
+    addEventListener('keydown', out);
+    $('#gate').addEventListener('click', out, { once: true });
+  });
+}
+
+// Runs start(gone) once the visitor is in. The page starts behind the splash, so the splash delays nothing; "gone" is
+// for what must wait for it. The browser remembers the hash, so new credentials ask everyone again.
+export function enter(start) {
+  const open = (ms) => {
+    document.body.classList.remove('locked');
+    const gone = clear(ms);
+    start(gone);
+    return gone;
+  };
+  let saved = null;
+  try { saved = localStorage.getItem(KEY); } catch { /* storage blocked: asks on every visit */ }
+  if (saved === LOGIN.hash) {
+    const painted = performance.getEntriesByType('paint')[0]?.startTime ?? performance.now(); // a slow download counts as splash
+    open(Math.max(0, painted + SPLASH - performance.now()));
+    return;
+  }
+
+  const error = $('#gateError');
+  $('#gateForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = $('#gateBtn');
+    if (button.disabled) return;
+    button.disabled = true;
+    error.hidden = true;
+    try {
+      if (await digest($('#gateUser').value, $('#gatePass').value, LOGIN.salt) === LOGIN.hash) {
+        $('#gatePass').value = '';
+        try { localStorage.setItem(KEY, LOGIN.hash); } catch { /* storage blocked */ }
+        open(0);
+        return;
+      }
+      error.textContent = 'Utilizador ou palavra-passe errados.';
+    } catch {
+      error.textContent = 'Este navegador não conseguiu verificar o login. Experimenta atualizá-lo ou usar outro.';
+    }
+    error.hidden = false;
+    button.disabled = false;
+    $('#gatePass').select();
+  });
+  $('#gate').classList.add('ask');
+  $('#gateUser').focus();
+}
+
+// Only the login is forgotten.
+export function leave() {
+  try { localStorage.removeItem(KEY); } catch { /* nothing was saved */ }
+  location.reload();
+}

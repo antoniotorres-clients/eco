@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Eco Viewer</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- The public address is antoniotorres.eu/eco-viewer/ (worker/site.js serves these files there): GitHub Pages only
+     publishes them, so a visit to its address moves on. Once per tab: if the address ever leads back here, the page
+     stays instead of bouncing between the two. -->
+<script id="address">
+(function (loc, store) {
+  if (loc.hostname !== 'antoniotorres-clients.github.io') return;
+  try {
+    if (store.getItem('eco.moved')) return;
+    store.setItem('eco.moved', '1');
+  } catch (e) { return; }
+  loc.replace('https://antoniotorres.eu' + loc.pathname + loc.search + loc.hash);
+})(location, sessionStorage);
+</script>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://antoniotorres.eu/eco-viewer/">
+<meta property="og:title" content="Eco Viewer">
+<meta property="og:description" content="Contagem e lotação de eventos em quase tempo real">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="vendor/lato/lato.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="locked">
+
+<!-- The splash, on every load, with the login for who is not in yet. While the body is "locked" only this shows
+     (app.css). gate.js opens it. The fields have no name, so the browser can never put them in an address.
+     The place is invented: a fair pavilion seen from above, its stands, the three doors with their counters and the
+     people walking in. -->
+<section class="gate" id="gate" aria-labelledby="gateName"
+  style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .28 0 0 0 0 .36 0 0 0 0 .24 .7 0 0 0 -.27'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23g)'/%3E%3C/svg%3E&quot;)">
+  <div class="land">
+  <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M-40 150C300 110 560 150 800 140S1300 120 1640 180M-40 176C300 136 560 176 800 166S1300 146 1640 206M-40 790C200 760 330 770 420 760M1180 760C1300 740 1460 740 1640 760M-40 816C200 786 330 796 420 786M1180 786C1300 766 1460 766 1640 786M1180 380C1320 360 1480 340 1640 330M1180 406C1320 386 1480 366 1640 356"/>
+    <g class="tree"><circle cx="40" cy="887" r="15"/><circle cx="1281" cy="263" r="17"/><circle cx="1101" cy="90" r="14"/><circle cx="227" cy="512" r="19"/><circle cx="1443" cy="673" r="15"/><circle cx="1312" cy="346" r="14"/><circle cx="272" cy="314" r="19"/><circle cx="1148" cy="848" r="16"/><circle cx="129" cy="292" r="13"/><circle cx="1422" cy="90" r="20"/><circle cx="1050" cy="890" r="20"/><circle cx="209" cy="794" r="21"/><circle cx="158" cy="414" r="21"/><circle cx="273" cy="112" r="19"/><circle cx="1554" cy="242" r="22"/><circle cx="1001" cy="173" r="12"/><circle cx="249" cy="888" r="20"/><circle cx="1197" cy="293" r="18"/><circle cx="56" cy="268" r="19"/><circle cx="156" cy="41" r="21"/><circle cx="1381" cy="256" r="12"/><circle cx="608" cy="863" r="13"/><circle cx="326" cy="931" r="13"/><circle cx="358" cy="559" r="13"/><circle cx="120" cy="748" r="13"/><circle cx="239" cy="673" r="12"/><circle cx="417" cy="709" r="18"/><circle cx="397" cy="412" r="21"/><circle cx="342" cy="327" r="14"/><circle cx="1001" cy="842" r="13"/><circle cx="1436" cy="224" r="14"/><circle cx="719" cy="193" r="19"/><circle cx="1191" cy="373" r="14"/><circle cx="1181" cy="64" r="17"/></g>
+    <path d="M1240 820h340M1240 788v32M1240 820v32M1268 788v32M1268 820v32M1296 788v32M1296 820v32M1324 788v32M1324 820v32M1352 788v32M1352 820v32M1380 788v32M1380 820v32M1408 788v32M1408 820v32M1436 788v32M1436 820v32M1464 788v32M1464 820v32M1492 788v32M1492 820v32M1520 788v32M1520 820v32M1548 788v32M1548 820v32M1576 788v32M1576 820v32M1240 900h340M1240 868v32M1240 900v32M1268 868v32M1268 900v32M1296 868v32M1296 900v32M1324 868v32M1324 900v32M1352 868v32M1352 900v32M1380 868v32M1380 900v32M1408 868v32M1408 900v32M1436 868v32M1436 900v32M1464 868v32M1464 900v32M1492 868v32M1492 900v32M1520 868v32M1520 900v32M1548 868v32M1548 900v32M1576 868v32M1576 900v32M1190 530v30M1202 530v30M1214 530v30M1226 530v30M1238 530v30M1250 530v30M1262 530v30M1274 530v30M1286 530v30"/>
+    <path class="stand" d="M500 292h54v40h-54zM566 292h54v40h-54zM632 292h54v40h-54zM698 292h54v40h-54zM500 352h54v40h-54zM566 352h54v40h-54zM632 352h54v40h-54zM698 352h54v40h-54zM500 500h54v40h-54zM566 500h54v40h-54zM632 500h54v40h-54zM698 500h54v40h-54zM500 560h54v40h-54zM566 560h54v40h-54zM632 560h54v40h-54zM698 560h54v40h-54zM500 620h54v40h-54zM566 620h54v40h-54zM632 620h54v40h-54zM698 620h54v40h-54zM840 292h54v40h-54zM906 292h54v40h-54zM972 292h54v40h-54zM1038 292h54v40h-54zM840 352h54v40h-54zM906 352h54v40h-54zM972 352h54v40h-54zM1038 352h54v40h-54zM840 500h54v40h-54zM906 500h54v40h-54zM972 500h54v40h-54zM1038 500h54v40h-54zM840 560h54v40h-54zM906 560h54v40h-54zM972 560h54v40h-54zM1038 560h54v40h-54zM840 620h54v40h-54zM906 620h54v40h-54zM972 620h54v40h-54zM1038 620h54v40h-54z"/>
+    <path class="hall" d="M770 260H476a6 6 0 0 0-6 6v428a6 6 0 0 0 6 6h294M830 700h294a6 6 0 0 0 6-6V510M1130 450V266a6 6 0 0 0-6-6H830M770 272H488a6 6 0 0 0-6 6v404a6 6 0 0 0 6 6h282M830 688h282a6 6 0 0 0 6-6V510M1118 450V278a6 6 0 0 0-6-6H830"/>
+    <path class="flow" d="M800-40C800 80 790 180 800 252M120-40C260 120 620 140 790 254M800 1040C800 900 805 800 800 698M-40 860C300 820 640 840 790 702M1640 440C1450 450 1300 480 1132 480"/>
+    <g class="counter" transform="translate(800 256)"><circle r="7"/><path d="M18 8V-10M13-5l5-5 5 5M32-10V8M27 3l5 5 5-5"/></g>
+    <g class="counter" transform="translate(800 700)"><circle r="7"/><path d="M18 8V-10M13-5l5-5 5 5M32-10V8M27 3l5 5 5-5"/></g>
+    <g class="counter" transform="translate(1130 480)"><circle r="7"/><path d="M-6 30V12M-11 17l5-5 5 5M8 12V30M3 25l5 5 5-5"/></g>
+  </svg>
+  </div>
+  <div class="gatebox">
+    <p class="gatename" id="gateName"><i aria-hidden="true"></i><span>Eco Viewer</span></p>
+    <div class="gatelogin"><div>
+      <form class="card" id="gateForm">
+        <label class="f" for="gateUser">Utilizador</label>
+        <input class="in" id="gateUser" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        <label class="f" for="gatePass">Palavra-passe</label>
+        <input class="in" id="gatePass" type="password" autocomplete="current-password" required>
+        <button class="btn primary" id="gateBtn" type="submit">Entrar</button>
+        <div class="error" id="gateError" role="alert" hidden></div>
+      </form>
+    </div></div>
+  </div>
+</section>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><i aria-hidden="true"></i><div><b>Eco Viewer</b><span>Contagem e lotação de eventos em tempo real</span></div></div>
+    <span class="demo" title="Os números desta página são inventados">Demonstração com dados fictícios</span>
+    <button class="textbtn leave" id="leaveBtn" type="button">Sair</button>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="plan" viewBox="0 0 760 620" aria-hidden="true"><path d="M140 120h420a8 8 0 0 1 8 8v330a8 8 0 0 1-8 8H140a8 8 0 0 1-8-8V128a8 8 0 0 1 8-8zM154 134h392a6 6 0 0 1 6 6v306a6 6 0 0 1-6 6H154a6 6 0 0 1-6-6V140a6 6 0 0 1 6-6z"/><path class="stand" d="M176 160h50v32h-50zM240 160h50v32h-50zM404 160h50v32h-50zM468 160h50v32h-50zM176 210h50v32h-50zM240 210h50v32h-50zM404 210h50v32h-50zM468 210h50v32h-50zM176 330h50v32h-50zM240 330h50v32h-50zM404 330h50v32h-50zM468 330h50v32h-50zM176 380h50v32h-50zM240 380h50v32h-50zM404 380h50v32h-50zM468 380h50v32h-50z"/><path class="flow" d="M350-20C350 40 345 90 350 120M350 640C350 560 352 500 350 466M780 290C700 292 640 296 568 296"/></svg>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" id="heroEvent">Feira de Primavera · Pavilhão 2</div>
+      <h1>Quantas pessoas estão no recinto, agora</h1>
+      <div class="meta"><span id="heroHours">Sábado, aberto das 10:00 às 20:00</span><span id="heroCap">Lotação máxima 2 000</span><span>3 contadores Eco-Counter</span></div>
+    </div>
+    <div class="herofig">
+      <div class="num" id="occNow">0</div>
+      <div class="lbl">pessoas no recinto</div>
+      <small id="occSub"></small>
+      <div class="meter" id="occMeter" role="img" aria-label=""><span></span><i class="mark" style="left: 70%"></i><i class="mark crit" style="left: 90%"></i></div>
+      <div class="meterkey"><span>0</span><span style="left: 70%">70%</span><span style="left: 90%">90%</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="menu">
+  <div class="clockbar">
+    <div class="wrap">
+      <div class="clock" aria-live="off"><span class="dot" id="liveDot" aria-hidden="true"></span><b id="clock">Sábado 15:40:00</b><span id="fresh"></span></div>
+      <div class="ctl">
+        <div class="seg" role="group" aria-label="Relógio da demonstração">
+          <button type="button" id="pauseBtn" aria-pressed="false" title="Parar ou continuar o relógio">Pausa</button>
+          <button type="button" data-speed="1" aria-pressed="false" title="Tempo real">×1</button>
+          <button type="button" data-speed="10" aria-pressed="false" title="Dez vezes mais rápido">×10</button>
+          <button type="button" data-speed="60" aria-pressed="true" title="Um minuto por segundo">×60</button>
+        </div>
+        <label class="pick"><span class="picklabel">Envio dos contadores</span>
+          <select id="interval" aria-label="Envio dos contadores">
+            <option value="5">a cada 5 min</option>
+            <option value="15" selected>a cada 15 min</option>
+            <option value="60">a cada hora</option>
+          </select>
+        </label>
+        <button type="button" class="restart" id="restartBtn" title="Volta à abertura, com a contagem a zero" aria-label="Recomeçar às 10:00"><span class="long">Recomeçar às 10:00</span><span class="short" aria-hidden="true">↺ 10:00</span></button>
+      </div>
+    </div>
+  </div>
+  <nav class="areas" aria-label="Secções">
+    <div class="wrap"><a href="#agora">Agora</a><a href="#dia">Ao longo do dia</a><a href="#portas">Portas</a><a href="#modos">Como chegam</a><a href="#passagens">Passagens</a><a href="#funciona">Como funciona</a></div>
+  </nav>
+</div>
+
+<main class="wrap">
+  <section class="block" id="agora">
+    <div class="shead"><div><h2>Agora</h2><p>O que a organização vê a cada minuto. Tudo é calculado a partir dos dados que os contadores já enviaram.</p></div><span class="auto">Atualiza sozinho</span></div>
+    <div class="kpis">
+      <div class="kpi"><div class="l">Entradas hoje</div><div class="v" id="kIn">0</div><div class="d" id="kInD"></div></div>
+      <div class="kpi"><div class="l">Saídas hoje</div><div class="v" id="kOut">0</div><div class="d" id="kOutD"></div></div>
+      <div class="kpi"><div class="l">Pico do dia</div><div class="v" id="kPeak">0</div><div class="d" id="kPeakD"></div></div>
+      <div class="kpi"><div class="l">Ritmo de chegadas</div><div class="v" id="kPace">0</div><div class="d" id="kPaceD"></div></div>
+    </div>
+    <div class="g">
+      <div class="card s8">
+        <div class="chead"><div><h3>Pessoas no recinto ao longo do dia</h3><p>De 15 em 15 minutos, desde a abertura. A faixa amarela é o tempo à espera dos próximos dados.</p></div><button class="tvbtn" type="button" aria-expanded="false" data-table="occTable">Tabela</button></div>
+        <div class="legend" id="occLegend"></div>
+        <div class="chart" id="occChart"></div>
+        <div class="tview" id="occTable" hidden></div>
+        <p class="src">Da API Eco-Visio: contagens por sentido de 15 em 15 minutos, e o mesmo dia da semana passada.</p>
+      </div>
+      <div class="card s4">
+        <div class="chead"><div><h3>Alertas</h3><p>Calculados pelo servidor a cada minuto.</p></div></div>
+        <ul class="alerts" id="alerts"></ul>
+        <p class="src">Regras: lotação a 70% e 90%, porta sem dados há mais de 30 minutos além do envio normal, estacionamento de bicicletas a 90%, comparação com a semana passada, verificação no fecho.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="dia">
+    <div class="shead"><div><h2>Ao longo do dia</h2><p>Entradas e saídas de 15 em 15 minutos, e as entradas do sábado passado à mesma hora.</p></div></div>
+    <div class="card">
+      <div class="chead"><div><h3>Entradas e saídas por 15 minutos</h3><p id="cmpNote"></p></div><button class="tvbtn" type="button" aria-expanded="false" data-table="flowTable">Tabela</button></div>
+      <div class="legend" id="flowLegend"></div>
+      <div class="chart" id="flowChart"></div>
+      <div class="tview" id="flowTable" hidden></div>
+      <p class="src">Da API Eco-Visio: contagens por sentido, por contador, de 15 em 15 minutos; o histórico dá os dias anteriores.</p>
+    </div>
+  </section>
+
+  <section class="block" id="portas">
+    <div class="shead"><div><h2>Portas</h2><p>Cada contador tem as suas contagens e a hora do último dado recebido. Uma porta parada salta à vista.</p></div></div>
+    <div class="g">
+      <div class="card s5">
+        <div class="chead"><div><h3>Planta do recinto</h3><p>As portas acendem quando chegam dados novos.</p></div></div>
+        <div id="plan"></div>
+      </div>
+      <div class="card s7">
+        <div class="chead"><div><h3>Por porta</h3><p>Entradas e saídas desde a abertura.</p></div></div>
+        <div class="tscroll"><table class="ptable" id="doorTable"></table></div>
+        <p class="src">Da API Eco-Visio: contagens por contador e a hora do último dado de cada um.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="modos">
+    <div class="shead"><div><h2>Como chegam</h2><p>Os contadores separam peões de bicicletas, sem trabalho adicional.</p></div></div>
+    <div class="g">
+      <div class="card s7">
+        <div class="chead"><div><h3>Entradas por modo</h3><p id="modeNote"></p></div></div>
+        <div class="split" id="modeSplit"></div>
+        <div class="legend" id="modeLegend"></div>
+        <h4 class="qhead">Bicicletas a entrar, por 15 minutos</h4>
+        <div class="chart" id="bikeChart"></div>
+        <p class="src">Da API Eco-Visio: contagens por modo (peões, bicicletas) em cada contador.</p>
+      </div>
+      <div class="card s5">
+        <div class="chead"><div><h3>Estacionamento de bicicletas</h3><p>Estimativa: bicicletas que entraram menos as que saíram.</p></div></div>
+        <div class="park"><div class="v" id="parkNow">0</div><div class="l" id="parkOf"></div></div>
+        <div class="meter" id="parkMeter" role="img" aria-label=""><span></span><i class="mark crit" style="left: 90%"></i></div>
+        <p class="note" id="parkNote"></p>
+        <p class="src">Funciona porque as bicicletas só entram e saem pelo acesso próprio, com contador direcional.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="passagens">
+    <div class="shead"><div><h2>Passagens</h2><p>Os contadores com passagens individuais dão a hora ao segundo, o sentido e, nas bicicletas, a velocidade.</p></div></div>
+    <div class="g">
+      <div class="card s7">
+        <div class="chead"><div><h3>Últimas passagens</h3><p>Porta Norte e acesso de bicicletas. A Porta Sul envia só contagens de 15 em 15 minutos.</p></div></div>
+        <ul class="feed" id="feed"></ul>
+        <p class="src">Da API Eco-Visio: passagens individuais, nos contadores que as registam.</p>
+      </div>
+      <div class="card s5">
+        <div class="chead"><div><h3>Chegada de dados</h3><p>Cada contador envia de tempos a tempos; o painel pergunta à API a cada minuto.</p></div></div>
+        <ul class="sends" id="sends"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="funciona">
+    <div class="shead"><div><h2>Como funciona</h2><p>O que se faz hoje com a API Eco-Visio e pouco esforço, e o que tem de ser verificado antes.</p></div></div>
+    <div class="card">
+      <ol class="steps">
+        <li><b>Contadores</b><span>nas entradas e saídas, a distinguir o sentido</span></li>
+        <li><b>Eco-Visio</b><span>recebe os envios dos contadores</span></li>
+        <li><b>API</b><span>pedido a cada minuto, 3 contadores em 50 pedidos por minuto permitidos</span></li>
+        <li><b>Pequeno servidor</b><span>guarda a chave, calcula a lotação e os alertas</span></li>
+        <li><b>Painel</b><span>num ecrã, num computador ou no telemóvel</span></li>
+      </ol>
+    </div>
+    <div class="g notes">
+      <div class="card s4 ok">
+        <h3>Já se faz com pouco esforço</h3>
+        <ul>
+          <li>Lotação atual: entradas menos saídas desde a abertura</li>
+          <li>Ritmo de chegadas, por porta e por modo</li>
+          <li>Alertas de lotação, de porta parada e de estacionamento</li>
+          <li>Comparação com dias anteriores</li>
+          <li>Passagens ao segundo nos contadores que as registam</li>
+        </ul>
+      </div>
+      <div class="card s4 warn">
+        <h3>Condições</h3>
+        <ul>
+          <li><b>Atraso de envio.</b> Decide tudo. Envio a cada 15 minutos serve; poucas vezes por dia não serve.</li>
+          <li><b>Todas as portas.</b> Cada acesso precisa de um contador que distinga entrada de saída.</li>
+          <li><b>Erro acumulado.</b> Pôr a zero na abertura e confirmar no fecho que volta perto de zero.</li>
+          <li><b>Autorização.</b> Usar a chave de outra entidade exige acordo escrito da Eco-Counter.</li>
+        </ul>
+      </div>
+      <div class="card s4 no">
+        <h3>O que não dá</h3>
+        <ul>
+          <li><b>Sem envio automático.</b> A API não avisa: não há webhooks nem streaming, o servidor tem de perguntar.</li>
+          <li><b>Sem segundo a segundo.</b> Nada é mais recente do que o último envio de cada contador.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="g notes">
+      <div class="card s6 next">
+        <h3>Próximo passo: teste de um dia</h3>
+        <p>Num local com contadores direcionais, medir várias vezes a diferença entre o último dado recebido e a hora atual. Se ficar abaixo de 15 a 30 minutos, avança-se para o painel com dados reais.</p>
+      </div>
+      <div class="card s6">
+        <h3>Nesta demonstração</h3>
+        <p>A feira, as portas e todos os números são inventados. O relógio corre mais depressa para mostrar um dia inteiro em poucos minutos. Muda o envio dos contadores, na barra escura, para ver como o atraso muda o que o painel sabe.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Eco Viewer</b> · demonstração com dados fictícios</p>
+    <p>Base técnica: documentação da API Eco-Visio v2, lida a 14 de dezembro de 2026. Limites: 50 pedidos por minuto, 2 em simultâneo.</p>
+  </div>
+</footer>
+
+<div id="tip" role="tooltip"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
