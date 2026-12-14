@@ -17,12 +17,13 @@ The idea, the API analysis and its open questions live in the local `eco` reposi
 
 | Path | What |
 |---|---|
-| `site/index.html` | The page: splash and login, then the dashboard (Portuguese, pt-PT) |
+| `site/index.html` | The page: splash and login, then the dashboard (Portuguese pt-PT and English en-GB, chosen on the login) |
 | `site/js/sim.js` | The invented day and the monitor that replays it from the counters' sends (pure, tested) |
 | `site/js/main.js` | The demo clock and the drawing of every section |
 | `site/js/charts.js` | SVG charts, the venue plan, tooltips and keyboard hover |
 | `site/js/gate.js`, `login.js`, `config.js` | Splash and login screen; only a salted hash of the login is committed |
 | `site/js/visit.js` | The demo for visitors without the login: "Vê a demonstração" opens the dashboard with a guided visit |
+| `site/js/i18n.js`, `en.js`, `demo-en.js` | The language: Portuguese texts stay in the page and in the code as ``tx`...` ``; `en.js` and `demo-en.js` hold their English, and `tests/i18n.test.mjs` fails on a missing one |
 | `site/css/app.css` | The Field Viewer visual system, in green |
 | `site/vendor/lato/` | Lato v25, unmodified files under the SIL OFL, so the page contacts no third party |
 | `worker/site.js` | Cloudflare Worker that serves the GitHub Pages files at `antoniotorres.eu/eco-viewer` |

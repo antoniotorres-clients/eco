@@ -2,6 +2,7 @@
 import { enter, leave } from './gate.js';
 import { START, SPEED, INTERVAL } from './config.js';
 import { Monitor, makeDay, lastWeek, EVENT, DOORS, BIN, BINS, MIN, at, binEnd, hm, hms, num, pct } from './sim.js';
+import { translatePage, tx } from './i18n.js';
 import { COLORS, occupancyChart, flowChart, bikeChart, sparkline, plan, hover, rehover } from './charts.js';
 
 const $ = (s) => document.querySelector(s);
@@ -49,7 +50,7 @@ function tick() {
 function setPaused(paused, ended = false) {
   run.paused = paused;
   const b = $('#pauseBtn');
-  b.textContent = ended ? 'Fim do dia' : paused ? 'Continuar' : 'Pausa';
+  b.textContent = ended ? tx`Fim do dia` : paused ? tx`Continuar` : tx`Pausa`;
   b.disabled = ended;
   b.setAttribute('aria-pressed', String(paused));
   $('.clock').classList.toggle('paused', paused);
@@ -83,7 +84,7 @@ function draw() {
 
 function age(t) {
   const min = Math.max(0, Math.floor((run.clock - t) / MIN));
-  return min < 1 ? 'há menos de 1 min' : `há ${num(min)} min`;
+  return min < 1 ? tx`há menos de 1 min` : tx`há ${num(min)} min`;
 }
 
 function drawHero(m) {
@@ -92,21 +93,21 @@ function drawHero(m) {
   const cut = m.cutoffs();
   $('#occNow').textContent = num(inside);
   const stale = m.staleDoors();
-  const parts = [`${pct(share)} da lotação máxima`];
+  const parts = [tx`${pct(share)} da lotação máxima`];
   const sub = $('#occSub');
   sub.replaceChildren();
-  if (run.clock < EVENT.open) parts[0] = `Abre às ${hm(EVENT.open)}`;
-  else if (run.clock > EVENT.close) parts.push(`fechou às ${hm(EVENT.close)}`);
-  else parts.push(`dados até às ${hm(cut.live)}, ${age(cut.live)}`);
+  if (run.clock < EVENT.open) parts[0] = tx`Abre às ${hm(EVENT.open)}`;
+  else if (run.clock > EVENT.close) parts.push(tx`fechou às ${hm(EVENT.close)}`);
+  else parts.push(tx`dados até às ${hm(cut.live)}, ${age(cut.live)}`);
   sub.append(parts.join(' · '));
   for (const s of stale) {
     const b = document.createElement('b');
-    b.textContent = `${s.door.name} sem dados ${age(s.last)}`;
+    b.textContent = tx`${s.door.name} sem dados ${age(s.last)}`;
     sub.append(document.createElement('br'), b);
   }
-  meter($('#occMeter'), share, share >= EVENT.crit ? 'crit' : share >= EVENT.warn ? 'warn' : '', `${num(inside)} pessoas, ${pct(share)} da lotação máxima de ${num(EVENT.capacity)}`);
+  meter($('#occMeter'), share, share >= EVENT.crit ? 'crit' : share >= EVENT.warn ? 'warn' : '', tx`${num(inside)} pessoas, ${pct(share)} da lotação máxima de ${num(EVENT.capacity)}`);
   const last = m.arrivals[0];
-  $('#fresh').textContent = last ? `último envio: ${last.door.name}, às ${hm(last.at)}` : 'à espera do primeiro envio';
+  $('#fresh').textContent = last ? tx`último envio: ${last.door.name}, às ${hm(last.at)}` : tx`à espera do primeiro envio`;
 }
 
 function meter(el, share, state, label) {
@@ -138,26 +139,28 @@ function drawTiles(m) {
   change($('#kIn'), entries, num(entries));
   change($('#kOut'), exits, num(exits));
   const c = m.comparison();
-  signed($('#kInD'), c ? c.pct : null, c ? `${pct(Math.abs(c.pct))} ${c.pct >= 0 ? 'acima' : 'abaixo'} de sábado passado, à mesma hora` : 'Comparação com sábado passado às 10:15');
-  $('#kOutD').textContent = entries ? `${pct(exits / entries)} de quem entrou já saiu` : '';
+  const cp = c ? pct(Math.abs(c.pct)) : '';
+  signed($('#kInD'), c ? c.pct : null, !c ? tx`Comparação com sábado passado às 10:15` : c.pct >= 0 ? tx`${cp} acima de sábado passado, à mesma hora` : tx`${cp} abaixo de sábado passado, à mesma hora`);
+  $('#kOutD').textContent = entries ? tx`${pct(exits / entries)} de quem entrou já saiu` : '';
   const peak = m.peak();
   change($('#kPeak'), peak.occ, num(peak.occ));
-  $('#kPeakD').textContent = peak.occ ? `às ${hm(peak.t)} · ${pct(peak.occ / EVENT.capacity)} da lotação` : '';
+  $('#kPeakD').textContent = peak.occ ? tx`às ${hm(peak.t)} · ${pct(peak.occ / EVENT.capacity)} da lotação` : '';
   const pace = m.pace();
   const kPace = $('#kPace');
   if (pace) {
     if (kPace.firstChild?.nodeValue !== num(pace.entries)) {
       kPace.replaceChildren(num(pace.entries));
       const small = document.createElement('small');
-      small.textContent = 'em 15 min';
+      small.textContent = tx`em 15 min`;
       kPace.append(small);
       kPace.classList.remove('flash'); void kPace.offsetWidth; kPace.classList.add('flash');
     }
     const r = pace.before ? pace.entries / pace.before - 1 : null;
-    signed($('#kPaceD'), r, `${hm(pace.t - BIN)}–${hm(pace.t)}${r === null ? '' : ` · ${pct(Math.abs(r))} ${r >= 0 ? 'mais' : 'menos'} que antes`}`);
+    const rp = r === null ? '' : pct(Math.abs(r));
+    signed($('#kPaceD'), r, `${hm(pace.t - BIN)}–${hm(pace.t)}${r === null ? '' : r >= 0 ? tx` · ${rp} mais que antes` : tx` · ${rp} menos que antes`}`);
   } else {
     kPace.textContent = '0';
-    $('#kPaceD').textContent = 'Primeiros dados às 10:15';
+    $('#kPaceD').textContent = tx`Primeiros dados às 10:15`;
   }
 }
 
@@ -181,22 +184,22 @@ function drawCharts(m) {
   if (!$('#occTable').hidden) tables();
   const c = m.comparison();
   $('#cmpNote').textContent = c
-    ? `Até às ${hm(c.t)} entraram ${num(c.now)} pessoas; no sábado passado, à mesma hora, ${num(c.then)} (${c.pct >= 0 ? '+' : '−'}${pct(Math.abs(c.pct))}).`
-    : 'A comparação com sábado passado começa com os primeiros dados.';
+    ? tx`Até às ${hm(c.t)} entraram ${num(c.now)} pessoas; no sábado passado, à mesma hora, ${num(c.then)} (${c.pct >= 0 ? '+' : '−'}${pct(Math.abs(c.pct))}).`
+    : tx`A comparação com sábado passado começa com os primeiros dados.`;
 }
 
 // The table twins of the two day charts, for reading every value without hovering.
 function tables() {
   const curve = charts.curve ?? [];
   const byT = new Map(curve.map((p) => [p.t, p]));
-  let occ = '<table class="ptable"><thead><tr><th>Hora</th><th>Hoje</th><th>Sábado passado</th></tr></thead><tbody>';
-  let flow = '<table class="ptable"><thead><tr><th>Período</th><th>Entradas</th><th>Saídas</th><th>Entradas, sábado passado</th></tr></thead><tbody>';
+  let occ = `<table class="ptable"><thead><tr><th>${tx`Hora`}</th><th>${tx`Hoje`}</th><th>${tx`Sábado passado`}</th></tr></thead><tbody>`;
+  let flow = `<table class="ptable"><thead><tr><th>${tx`Período`}</th><th>${tx`Entradas`}</th><th>${tx`Saídas`}</th><th>${tx`Entradas, sábado passado`}</th></tr></thead><tbody>`;
   for (let b = 0; b < 42; b++) {
     const p = byT.get(binEnd(b));
     occ += `<tr><td>${hm(binEnd(b))}</td><td>${p ? num(p.occ) + (p.partial ? ' *' : '') : '—'}</td><td>${num(week.occupancy[b])}</td></tr>`;
     flow += `<tr><td>${hm(binEnd(b) - BIN)}–${hm(binEnd(b))}</td><td>${p ? num(p.entries) + (p.partial ? ' *' : '') : '—'}</td><td>${p ? num(p.exits) : '—'}</td><td>${num(week.entries[b])}</td></tr>`;
   }
-  const foot = '</tbody></table><p class="note">* Sem os dados de uma porta que deixou de enviar. — Ainda sem dados.</p>';
+  const foot = `</tbody></table><p class="note">${tx`* Sem os dados de uma porta que deixou de enviar. — Ainda sem dados.`}</p>`;
   $('#occTable').innerHTML = occ + foot;
   $('#flowTable').innerHTML = flow + foot;
 }
@@ -218,17 +221,17 @@ function drawDoors(m) {
   const late = new Set(m.doors.filter((st) => !st.stale && st.last !== null && run.clock >= EVENT.open && run.clock - st.last > (run.interval + 5) * MIN).map((st) => st.door.id));
   venue.update(m.doors, late);
   const cut = m.cutoffs();
-  let s = '<thead><tr><th>Porta</th><th>Entradas</th><th>Saídas</th><th>Último dado</th><th>Estado</th><th class="spark">Últimas 3 h</th></tr></thead><tbody>';
+  let s = `<thead><tr><th>${tx`Porta`}</th><th>${tx`Entradas`}</th><th>${tx`Saídas`}</th><th>${tx`Último dado`}</th><th>${tx`Estado`}</th><th class="spark">${tx`Últimas 3 h`}</th></tr></thead><tbody>`;
   for (const st of m.doors) {
-    const state = st.last === null ? '<span class="state wait">À espera</span>'
-      : st.stale ? '<span class="state crit">Sem dados</span>'
-        : late.has(st.door.id) ? '<span class="state late">Em atraso</span>' : '<span class="state">A enviar</span>';
+    const state = st.last === null ? `<span class="state wait">${tx`À espera`}</span>`
+      : st.stale ? `<span class="state crit">${tx`Sem dados`}</span>`
+        : late.has(st.door.id) ? `<span class="state late">${tx`Em atraso`}</span>` : `<span class="state">${tx`A enviar`}</span>`;
     const bins = [];
     for (let b = 0; b < BINS && binEnd(b) <= (st.last ?? EVENT.open); b++) bins.push(st.binIn[b]);
     s += `<tr class="${st.stale ? 'stale' : ''}"><td class="txt"><b>${st.door.name}</b></td><td>${num(st.in)}</td><td>${num(st.out)}</td>`;
     s += `<td>${st.last === null ? '—' : hm(st.last)}</td><td>${state}</td><td class="spark">${sparkline(bins.slice(-12))}</td></tr>`;
   }
-  s += `</tbody><tfoot><tr><td class="txt"><b>Total</b></td><td><b>${num(m.entries())}</b></td><td><b>${num(m.exits())}</b></td><td>${hm(cut.all)}</td><td></td><td class="spark"></td></tr></tfoot>`;
+  s += `</tbody><tfoot><tr><td class="txt"><b>${tx`Total`}</b></td><td><b>${num(m.entries())}</b></td><td><b>${num(m.exits())}</b></td><td>${hm(cut.all)}</td><td></td><td class="spark"></td></tr></tfoot>`;
   $('#doorTable').innerHTML = s;
 }
 
@@ -251,29 +254,29 @@ function drawModes(m) {
   a.textContent = foot / total >= 0.12 ? pct(foot / total) : '';
   b.textContent = bikes / total >= 0.12 ? pct(bikes / total) : '';
   split.setAttribute('role', 'img');
-  split.setAttribute('aria-label', `A pé ${num(foot)} (${pct(foot / total)}), de bicicleta ${num(bikes)} (${pct(bikes / total)})`);
+  split.setAttribute('aria-label', tx`A pé ${num(foot)} (${pct(foot / total)}), de bicicleta ${num(bikes)} (${pct(bikes / total)})`);
   const lg = $('#modeLegend');
   lg.replaceChildren();
-  for (const [label, n, color] of [['A pé', foot, COLORS.today], ['De bicicleta', bikes, COLORS.second]]) {
+  for (const [label, n, color, bike] of [[tx`A pé`, foot, COLORS.today, false], [tx`De bicicleta`, bikes, COLORS.second, true]]) {
     const span = document.createElement('span');
     const key = document.createElement('i');
     key.style.background = color;
-    span.append(key, `${label} · ${num(n)}${label === 'De bicicleta' && bikes / total < 0.12 ? ` (${pct(bikes / total)})` : ''}`);
+    span.append(key, `${label} · ${num(n)}${bike && bikes / total < 0.12 ? ` (${pct(bikes / total)})` : ''}`);
     lg.append(span);
   }
   const peak = m.bikePeak();
   $('#modeNote').textContent = peak
-    ? `Pico de bicicletas às ${hm(peak.t)}: ${num(peak.n)} em 15 minutos. Ajuda a dimensionar o estacionamento.`
-    : 'Entradas desde a abertura.';
+    ? tx`Pico de bicicletas às ${hm(peak.t)}: ${num(peak.n)} em 15 minutos. Ajuda a dimensionar o estacionamento.`
+    : tx`Entradas desde a abertura.`;
   const parked = m.bikesParked();
   const share = parked / EVENT.bikeSpaces;
   change($('#parkNow'), parked, num(parked));
-  $('#parkOf').textContent = `de ${num(EVENT.bikeSpaces)} lugares`;
-  meter($('#parkMeter'), share, share >= 0.9 ? 'warn' : '', `${num(parked)} bicicletas estacionadas, de ${num(EVENT.bikeSpaces)} lugares`);
+  $('#parkOf').textContent = tx`de ${num(EVENT.bikeSpaces)} lugares`;
+  meter($('#parkMeter'), share, share >= 0.9 ? 'warn' : '', tx`${num(parked)} bicicletas estacionadas, de ${num(EVENT.bikeSpaces)} lugares`);
   const free = Math.max(0, EVENT.bikeSpaces - parked);
   $('#parkNote').textContent = share >= 0.9
-    ? `Quase cheio: ${num(free)} lugares livres. Um aviso à entrada evita voltas à procura de lugar.`
-    : `${num(free)} lugares livres.`;
+    ? tx`Quase cheio: ${num(free)} lugares livres. Um aviso à entrada evita voltas à procura de lugar.`
+    : tx`${num(free)} lugares livres.`;
 }
 
 const ICONS = {
@@ -281,14 +284,14 @@ const ICONS = {
   warn: '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l7 12.5H1z" fill="#b7791f"/><path d="M8 6v4M8 12v.1" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',
   crit: '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2" fill="#c0392b"/><path d="M8 4v5M8 11.6v.1" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',
 };
-const LEVEL = { info: 'Informação', warn: 'Aviso', crit: 'Crítico' };
+const LEVEL = { info: tx`Informação`, warn: tx`Aviso`, crit: tx`Crítico` };
 
 function drawAlerts(m) {
   const list = $('#alerts');
   list.replaceChildren();
   if (!m.alerts.length) {
     const li = document.createElement('li');
-    li.innerHTML = '<span class="empty">Sem alertas. O primeiro aparece na abertura.</span>';
+    li.innerHTML = `<span class="empty">${tx`Sem alertas. O primeiro aparece na abertura.`}</span>`;
     list.append(li);
   }
   for (const a of m.alerts) {
@@ -300,7 +303,7 @@ function drawAlerts(m) {
     const text = document.createElement('span');
     const lvl = document.createElement('span');
     lvl.className = 'lvl';
-    lvl.textContent = a.active ? `${LEVEL[a.level]} · ativo` : LEVEL[a.level];
+    lvl.textContent = a.active ? tx`${LEVEL[a.level]} · ativo` : LEVEL[a.level];
     text.append(lvl, a.text);
     li.append(time, text);
     list.append(li);
@@ -312,7 +315,7 @@ function drawFeed(m) {
   const feed = $('#feed');
   feed.replaceChildren();
   const items = m.feed.slice(0, 8);
-  if (!items.length) feed.innerHTML = '<li class="empty">Ainda sem passagens recebidas.</li>';
+  if (!items.length) feed.innerHTML = `<li class="empty">${tx`Ainda sem passagens recebidas.`}</li>`;
   for (const p of items) {
     const li = document.createElement('li');
     if (p.seq > run.shown.feed) li.className = 'new';
@@ -328,18 +331,18 @@ function drawFeed(m) {
     short.textContent = `${p.door.short} · `;
     what.append(long, short);
     const small = document.createElement('small');
-    small.textContent = p.bike ? `bicicleta, ${p.speed} km/h` : 'a pé';
+    small.textContent = p.bike ? tx`bicicleta, ${p.speed} km/h` : tx`a pé`;
     what.append(small);
     const dir = document.createElement('span');
     dir.className = `dir ${p.dir}`;
-    dir.textContent = p.dir === 'in' ? 'entrada' : 'saída';
+    dir.textContent = p.dir === 'in' ? tx`entrada` : tx`saída`;
     li.append(time, what, dir);
     feed.append(li);
   }
   run.shown.feed = m.seq;
   const sends = $('#sends');
   sends.replaceChildren();
-  if (!m.arrivals.length) sends.innerHTML = '<li class="empty">Ainda nenhum contador enviou dados.</li>';
+  if (!m.arrivals.length) sends.innerHTML = `<li class="empty">${tx`Ainda nenhum contador enviou dados.`}</li>`;
   for (const a of m.arrivals.slice(0, 7)) {
     const li = document.createElement('li');
     if (a.seq > run.shown.sends) li.className = 'new';
@@ -348,9 +351,9 @@ function drawFeed(m) {
     const span = document.createElement('span');
     span.textContent = a.door.name;
     const small = document.createElement('small');
-    const from = a.from === null || a.from < EVENT.open ? 'desde a abertura' : `das ${hm(a.from)}`;
     const late = a.from !== null && a.until - a.from > run.interval * MIN + MIN;
-    small.textContent = `${num(a.count)} passagens, ${from} às ${hm(a.until)}${late ? ', com o atraso' : ''}`;
+    const text = a.from === null || a.from < EVENT.open ? tx`${num(a.count)} passagens, desde a abertura às ${hm(a.until)}` : tx`${num(a.count)} passagens, das ${hm(a.from)} às ${hm(a.until)}`;
+    small.textContent = late ? tx`${text}, com o atraso` : text;
     span.append(small);
     li.append(time, span);
     sends.append(li);
@@ -371,7 +374,7 @@ function wire() {
   document.querySelectorAll('.tvbtn').forEach((b) => b.addEventListener('click', () => {
     const open = b.getAttribute('aria-expanded') !== 'true';
     b.setAttribute('aria-expanded', String(open));
-    b.textContent = open ? 'Gráfico' : 'Tabela';
+    b.textContent = open ? tx`Gráfico` : tx`Tabela`;
     const t = document.getElementById(b.dataset.table);
     t.hidden = !open;
     t.previousElementSibling.hidden = open;
@@ -379,8 +382,8 @@ function wire() {
     if (open) tables();
   }));
   for (const id of ['#occChart', '#flowChart', '#bikeChart']) hover($(id));
-  legend($('#occLegend'), [['Hoje', COLORS.today, 'line'], ['Hoje, sem uma porta', COLORS.today, 'dash'], ['Sábado passado', COLORS.week, 'line']]);
-  legend($('#flowLegend'), [['Entradas', COLORS.today], ['Saídas', COLORS.second], ['Entradas de sábado passado', COLORS.week, 'line']]);
+  legend($('#occLegend'), [[tx`Hoje`, COLORS.today, 'line'], [tx`Hoje, sem uma porta`, COLORS.today, 'dash'], [tx`Sábado passado`, COLORS.week, 'line']]);
+  legend($('#flowLegend'), [[tx`Entradas`, COLORS.today], [tx`Saídas`, COLORS.second], [tx`Entradas de sábado passado`, COLORS.week, 'line']]);
   let width = innerWidth;
   addEventListener('resize', () => {
     if (innerWidth === width) return;
@@ -416,6 +419,7 @@ const visitClock = {
   },
 };
 
+translatePage(); // before the splash shows
 enter((gone, demo) => {
   wire();
   setSpeed(SPEED);

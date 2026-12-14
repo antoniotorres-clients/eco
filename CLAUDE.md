@@ -6,8 +6,9 @@ layout, commands and deploy steps. This repository is public and holds code only
 
 ## Decisions
 
-- Owner decisions of 2026-12-14: a repository of its own, not a third edition of kobo-viewer; Portuguese (pt-PT) only;
-  invented data that moves by itself; a login screen with a shared user, in the style of Field and Bici Viewer.
+- Owner decisions of 2026-12-14: a repository of its own, not a third edition of kobo-viewer; Portuguese (pt-PT) and
+  English (en-GB), switched on the login screen as in Field and Bici Viewer; invented data that moves by itself; a login
+  screen with a shared user, in the style of Field and Bici Viewer.
 - The page shows only what the Eco-Visio API v2 allows today with little effort (analysis in the local `eco`
   repository, `ideas/event-monitoring/eco-visio-api-v2.md`). A new block names its API source in its `.src` line.
 - Everything shown is computed from the data that has "arrived" (`Monitor` in `site/js/sim.js`), never from the

@@ -6,14 +6,16 @@
 // has arrived. Pure and seeded, with no DOM, so the page, the tests and every visit see the same day.
 // Nothing here is real data: the fair, the doors and every number are invented.
 
+import { LOCALE, tx } from './i18n.js';
+
 export const MIN = 60; // seconds
 export const at = (h, m = 0) => (h * 60 + m) * MIN; // clock time, in seconds since midnight
 export const BIN = 15 * MIN; // the API's finest aggregation (PT15M)
 
 export const EVENT = {
-  name: 'Feira de Primavera',
-  place: 'Pavilhão 2',
-  day: 'Sábado',
+  name: tx`Feira de Primavera`,
+  place: tx`Pavilhão 2`,
+  day: tx`Sábado`,
   open: at(10),
   close: at(20),
   end: at(20, 45), // the replay stops here, once the closing check is done
@@ -28,9 +30,9 @@ export const EVENT = {
 // bicycle access. Only the counters with `timestamped` send individual passages. Porta Sul stops sending for an hour
 // in the afternoon and then sends what it kept, as counters do.
 export const DOORS = [
-  { id: 'norte', name: 'Porta Norte', short: 'Norte', share: 0.55, bikes: 0, timestamped: true, offset: 0 },
-  { id: 'sul', name: 'Porta Sul', short: 'Sul', share: 0.28, bikes: 0, timestamped: false, offset: 9, outage: [at(16, 10), at(17, 20)] },
-  { id: 'bici', name: 'Acesso de bicicletas', short: 'Bicicletas', share: 0.17, bikes: 0.62, timestamped: true, offset: 4 },
+  { id: 'norte', name: tx`Porta Norte`, short: tx`Norte`, share: 0.55, bikes: 0, timestamped: true, offset: 0 },
+  { id: 'sul', name: tx`Porta Sul`, short: tx`Sul`, share: 0.28, bikes: 0, timestamped: false, offset: 9, outage: [at(16, 10), at(17, 20)] },
+  { id: 'bici', name: tx`Acesso de bicicletas`, short: tx`Bicicletas`, share: 0.17, bikes: 0.62, timestamped: true, offset: 4 },
 ];
 
 export const INTERVALS = [5, 15, 60]; // minutes between two sends of a counter, the scenarios of the demo
@@ -217,7 +219,7 @@ export class Monitor {
     this.seq++;
     if (state.stale) {
       state.stale = false;
-      this.alert('info', `${state.door.name} voltou a enviar. Chegaram os dados em falta, das ${hm(was)} às ${hm(until)}.`, { door: state.door.id });
+      this.alert('info', tx`${state.door.name} voltou a enviar. Chegaram os dados em falta, das ${hm(was)} às ${hm(until)}.`, { door: state.door.id });
       const open = this.alerts.find((a) => a.door === state.door.id && a.active);
       if (open) open.active = false;
     }
@@ -238,36 +240,37 @@ export class Monitor {
     const f = this.flags;
     if (!f.opened && t >= EVENT.open) {
       f.opened = true;
-      this.alert('info', 'Abertura: contagem posta a zero.');
+      this.alert('info', tx`Abertura: contagem posta a zero.`);
     }
     for (const state of this.doors) {
       if (state.stale || state.last === null || t < EVENT.open) continue;
       if (t - state.last > this.staleAfter) {
         state.stale = true;
-        this.alert('crit', `${state.door.name} sem dados desde as ${hm(state.last)}. A lotação pode não estar certa.`, { door: state.door.id, active: true });
+        this.alert('crit', tx`${state.door.name} sem dados desde as ${hm(state.last)}. A lotação pode não estar certa.`, { door: state.door.id, active: true });
       }
     }
     const inside = this.occupancy();
     const { capacity, warn, crit } = EVENT;
     if (!f.warn && inside >= warn * capacity) {
       f.warn = true;
-      this.alert('warn', `Lotação passou os ${pct(warn)} (${num(inside)} pessoas).`);
+      this.alert('warn', tx`Lotação passou os ${pct(warn)} (${num(inside)} pessoas).`);
     } else if (f.warn && inside < (warn - 0.05) * capacity) f.warn = false;
     if (!f.crit && inside >= crit * capacity) {
       f.crit = true;
-      this.alert('crit', `Lotação passou os ${pct(crit)} (${num(inside)} pessoas). Considerar limitar entradas.`);
+      this.alert('crit', tx`Lotação passou os ${pct(crit)} (${num(inside)} pessoas). Considerar limitar entradas.`);
     } else if (f.crit && inside < (crit - 0.05) * capacity) f.crit = false;
     const parked = this.bikesParked();
     if (!f.bikes && parked >= 0.9 * EVENT.bikeSpaces) {
       f.bikes = true;
-      this.alert('warn', `Estacionamento de bicicletas quase cheio: ${num(parked)} de ${num(EVENT.bikeSpaces)} lugares.`);
+      this.alert('warn', tx`Estacionamento de bicicletas quase cheio: ${num(parked)} de ${num(EVENT.bikeSpaces)} lugares.`);
     } else if (f.bikes && parked < 0.8 * EVENT.bikeSpaces) f.bikes = false;
     // On the hour: entries so far against last Saturday at the same time, said again only when the sign changes.
     if (t % 3600 === 0 && t > EVENT.open && t <= EVENT.close) {
       const c = this.comparison();
       const sign = c && Math.abs(c.pct) >= 0.1 ? Math.sign(c.pct) : 0;
       if (sign && sign !== f.comparedSign) {
-        this.alert('info', `Entradas ${pct(Math.abs(c.pct))} ${sign > 0 ? 'acima' : 'abaixo'} de sábado passado à mesma hora.`);
+        const p = pct(Math.abs(c.pct));
+        this.alert('info', sign > 0 ? tx`Entradas ${p} acima de sábado passado à mesma hora.` : tx`Entradas ${p} abaixo de sábado passado à mesma hora.`);
       }
       if (sign) f.comparedSign = sign;
     }
@@ -276,7 +279,7 @@ export class Monitor {
       f.closed = true;
       const left = inside;
       const share = left / Math.max(1, this.entries());
-      this.alert(share <= 0.02 ? 'info' : 'warn', `Fecho: ficaram ${num(left)} pessoas por explicar (${pct(share, 1)} das entradas). ${share <= 0.02 ? 'Dentro do normal.' : 'Acima de 2%: verificar os contadores.'}`);
+      this.alert(share <= 0.02 ? 'info' : 'warn', tx`Fecho: ficaram ${num(left)} pessoas por explicar (${pct(share, 1)} das entradas). ${share <= 0.02 ? tx`Dentro do normal.` : tx`Acima de 2%: verificar os contadores.`}`);
     }
   }
 
@@ -347,10 +350,10 @@ export class Monitor {
   }
 }
 
-// Formats shared with the page (pt-PT: "1 284", "16:57", "64%").
-const grouped = new Intl.NumberFormat('pt-PT', { useGrouping: 'always', maximumFractionDigits: 0 });
+// Formats shared with the page, in its language (pt-PT: "1 284", "16:57", "64%"; en-GB: "1,284", "16:57", "64%").
+const grouped = new Intl.NumberFormat(LOCALE, { useGrouping: 'always', maximumFractionDigits: 0 });
 export const num = (n) => grouped.format(n);
-export const pct = (x, digits = 0) => `${new Intl.NumberFormat('pt-PT', { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(x * 100)}%`;
+export const pct = (x, digits = 0) => `${new Intl.NumberFormat(LOCALE, { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(x * 100)}%`;
 const two = (n) => String(n).padStart(2, '0');
 export const hm = (t) => (t === null || t === undefined ? '--:--' : `${two(Math.floor(t / 3600) % 24)}:${two(Math.floor(t / 60) % 60)}`);
 export const hms = (t) => `${hm(t)}:${two(Math.floor(t) % 60)}`;
