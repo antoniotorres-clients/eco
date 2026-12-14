@@ -32,9 +32,11 @@
 <!-- The splash, on every load, with the login for who is not in yet. While the body is "locked" only this shows
      (app.css). gate.js opens it. The fields have no name, so the browser can never put them in an address.
      The place is invented: a fair pavilion seen from above, its stands, the three doors with their counters and the
-     people walking in. -->
+     people walking in. The bar on top, the rule and the label under the name are the antoniotorres.eu brand layer
+     (app.css), as in Field Viewer and Bici Viewer. -->
 <section class="gate" id="gate" aria-labelledby="gateName"
   style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .28 0 0 0 0 .36 0 0 0 0 .24 .7 0 0 0 -.27'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23g)'/%3E%3C/svg%3E&quot;)">
+  <div class="at-bar"><span class="at-sign">antoniotorres.eu<span>/eco-viewer</span></span></div>
   <div class="land">
   <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <path d="M-40 150C300 110 560 150 800 140S1300 120 1640 180M-40 176C300 136 560 176 800 166S1300 146 1640 206M-40 790C200 760 330 770 420 760M1180 760C1300 740 1460 740 1640 760M-40 816C200 786 330 796 420 786M1180 786C1300 766 1460 766 1640 786M1180 380C1320 360 1480 340 1640 330M1180 406C1320 386 1480 366 1640 356"/>
@@ -50,6 +52,9 @@
   </div>
   <div class="gatebox">
     <p class="gatename" id="gateName"><i aria-hidden="true"></i><span>Eco Viewer</span></p>
+    <div class="at-rule"></div>
+    <p class="gatetag"><span class="at-label">Eventos em quase tempo real</span>
+      <span class="at-turn"><span class="on">lotação</span><span>entradas e saídas</span><span>alertas</span></span></p>
     <div class="gatelogin"><div>
       <form class="card" id="gateForm">
         <label class="f" for="gateUser">Utilizador</label>
