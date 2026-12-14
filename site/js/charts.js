@@ -3,6 +3,7 @@
 // Marks follow the dataviz rules of the kit: 2px lines, columns of at most 24px with a 4px rounded end, hairline grid,
 // dashed reference lines that carry their name and number. Colours: green and blue (checked for colour blindness),
 // grey for last week.
+import { tx } from './i18n.js';
 import { EVENT, BIN, binEnd, hm, num } from './sim.js';
 
 export const COLORS = { today: '#2e7a4b', second: '#2a6fb0', week: '#a39a90' };
@@ -44,14 +45,14 @@ function waitBand(x, now, cut, top, bottom, label = true) {
   const a = x(Math.max(X0, cut));
   const b = x(Math.min(X1, now));
   let s = `<rect class="wait" x="${f1(a)}" y="${top}" width="${f1(Math.max(0, b - a))}" height="${bottom - top}"/>`;
-  if (label && b - a > 96) s += `<text class="wait-label" x="${f1(a + 6)}" y="${top + 14}">à espera de dados</text>`;
+  if (label && b - a > 96) s += `<text class="wait-label" x="${f1(a + 6)}" y="${top + 14}">${tx`à espera de dados`}</text>`;
   return s;
 }
 
 function nowLine(x, now, top, bottom) {
   if (now < X0 || now > X1) return '';
   const nx = x(now);
-  return `<line class="now" x1="${f1(nx)}" x2="${f1(nx)}" y1="${top - 4}" y2="${bottom}"/><text class="now-label" x="${f1(nx)}" y="${top - 8}" text-anchor="${nx > 120 ? 'end' : 'start'}" dx="${nx > 120 ? -4 : 4}">agora ${hm(now)}</text>`;
+  return `<line class="now" x1="${f1(nx)}" x2="${f1(nx)}" y1="${top - 4}" y2="${bottom}"/><text class="now-label" x="${f1(nx)}" y="${top - 8}" text-anchor="${nx > 120 ? 'end' : 'start'}" dx="${nx > 120 ? -4 : 4}">${tx`agora ${hm(now)}`}</text>`;
 }
 
 // People inside through the day: today (solid while every counter has sent, dashed past a silent one), last Saturday
@@ -65,7 +66,7 @@ export function occupancyChart(el, { curve, week, now, cut }) {
   const y = scale(0, yMax, H - m.b, m.t);
   const top = m.t;
   const bottom = H - m.b;
-  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Pessoas no recinto ao longo do dia">`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${tx`Pessoas no recinto ao longo do dia`}">`;
   s += '<g class="grid">';
   for (let v = 0; v <= EVENT.capacity; v += 500) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${f1(y(v))}" y2="${f1(y(v))}"/>`;
   s += '</g><g class="axis">';
@@ -73,7 +74,7 @@ export function occupancyChart(el, { curve, week, now, cut }) {
   s += '</g>';
   s += waitBand(x, now, cut, top, bottom);
   // reference lines over the band, under the data
-  const refs = [[EVENT.capacity, `Lotação máxima ${num(EVENT.capacity)}`], [EVENT.capacity * EVENT.warn, `Alerta 70% · ${num(EVENT.capacity * EVENT.warn)}`]];
+  const refs = [[EVENT.capacity, tx`Lotação máxima ${num(EVENT.capacity)}`], [EVENT.capacity * EVENT.warn, tx`Alerta 70% · ${num(EVENT.capacity * EVENT.warn)}`]];
   for (const [v, label] of refs) {
     s += `<line class="ref" x1="${m.l}" x2="${W - m.r}" y1="${f1(y(v))}" y2="${f1(y(v))}"/><text class="ref-label" x="${m.l + 6}" y="${f1(y(v) - 6)}">${label}</text>`;
   }
@@ -123,11 +124,11 @@ export function occupancyChart(el, { curve, week, now, cut }) {
       const p = byTime.get(t);
       const rows = [];
       rows.push(p
-        ? { v: num(p.occ), l: p.partial ? 'hoje, sem uma porta' : 'hoje', c: COLORS.today, dash: p.partial }
-        : { v: '—', l: t > now ? 'hoje, ainda não aconteceu' : 'hoje, à espera de dados', c: COLORS.today });
+        ? { v: num(p.occ), l: p.partial ? tx`hoje, sem uma porta` : tx`hoje`, c: COLORS.today, dash: p.partial }
+        : { v: '—', l: t > now ? tx`hoje, ainda não aconteceu` : tx`hoje, à espera de dados`, c: COLORS.today });
       const wv = i === 0 ? 0 : week.occupancy[i - 1];
-      rows.push({ v: num(wv), l: 'sábado passado', c: COLORS.week });
-      return { head: `Às ${hm(t)}`, rows };
+      rows.push({ v: num(wv), l: tx`sábado passado`, c: COLORS.week });
+      return { head: tx`Às ${hm(t)}`, rows };
     },
   };
   return el._model;
@@ -150,7 +151,7 @@ export function flowChart(el, { curve, week, now, cut }) {
   const x = scale(X0, X1, m.l, W - m.r);
   const band = (W - m.l - m.r) / SHOWN;
   const bw = Math.max(2, Math.min(24, band - 2));
-  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Entradas e saídas por 15 minutos">`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${tx`Entradas e saídas por 15 minutos`}">`;
   s += '<g class="grid">';
   for (let v = step; v <= lim; v += step) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${f1(yUp(v))}" y2="${f1(yUp(v))}"/><line x1="${m.l}" x2="${W - m.r}" y1="${f1(yDown(v))}" y2="${f1(yDown(v))}"/>`;
   s += '</g><g class="axis">';
@@ -167,7 +168,7 @@ export function flowChart(el, { curve, week, now, cut }) {
   const wk = week.entries.slice(0, SHOWN).map((v, b) => `${f1(x(X0 + b * BIN) + band / 2)} ${f1(yUp(v))}`);
   s += `<path class="series" stroke="${COLORS.week}" d="M${wk.join('L')}"/>`;
   s += `<line class="base" x1="${m.l}" x2="${W - m.r}" y1="${base}" y2="${base}"/>`;
-  s += `<text class="ref-label" x="${W - m.r}" y="${m.t - 8}" text-anchor="end">↑ entradas</text><text class="ref-label" x="${W - m.r}" y="${H - m.b - 6}" text-anchor="end">↓ saídas</text>`;
+  s += `<text class="ref-label" x="${W - m.r}" y="${m.t - 8}" text-anchor="end">${tx`↑ entradas`}</text><text class="ref-label" x="${W - m.r}" y="${H - m.b - 6}" text-anchor="end">${tx`↓ saídas`}</text>`;
   s += nowLine(x, now, m.t, H - m.b).replace(/<text[^>]*>[^<]*<\/text>/, '');
   s += timeAxis(x, null, H);
   s += `<rect class="cross-col" x="0" y="${m.t}" width="${f1(band)}" height="${H - m.b - m.t}" fill="#3a3633" opacity="0" pointer-events="none"/>`;
@@ -191,9 +192,9 @@ export function flowChart(el, { curve, week, now, cut }) {
       const p = bins[i];
       const t = X0 + i * BIN;
       const rows = p
-        ? [{ v: num(p.entries), l: p.partial ? 'entradas, sem uma porta' : 'entradas', c: COLORS.today }, { v: num(p.exits), l: 'saídas', c: COLORS.second }]
-        : [{ v: '—', l: t >= now ? 'ainda não aconteceu' : 'à espera de dados', c: COLORS.today }];
-      rows.push({ v: num(week.entries[i]), l: 'entradas, sábado passado', c: COLORS.week });
+        ? [{ v: num(p.entries), l: p.partial ? tx`entradas, sem uma porta` : tx`entradas`, c: COLORS.today }, { v: num(p.exits), l: tx`saídas`, c: COLORS.second }]
+        : [{ v: '—', l: t >= now ? tx`ainda não aconteceu` : tx`à espera de dados`, c: COLORS.today }];
+      rows.push({ v: num(week.entries[i]), l: tx`entradas, sábado passado`, c: COLORS.week });
       return { head: `${hm(t)}–${hm(t + BIN)}`, rows };
     },
   };
@@ -213,7 +214,7 @@ export function bikeChart(el, { bins, now }) {
   const band = (W - m.l - m.r) / SHOWN;
   const bw = Math.max(2, Math.min(24, band - 2));
   const peak = bins.reduce((best, b, i) => (b.n > (bins[best]?.n ?? -1) ? i : best), -1);
-  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Bicicletas a entrar por 15 minutos">`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${tx`Bicicletas a entrar por 15 minutos`}">`;
   s += '<g class="grid">';
   for (let v = step; v <= lim; v += step) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${f1(y(v))}" y2="${f1(y(v))}"/>`;
   s += '</g><g class="axis">';
@@ -240,7 +241,7 @@ export function bikeChart(el, { bins, now }) {
     tip(i) {
       const t = X0 + i * BIN;
       const b = bins[i];
-      return { head: `${hm(t)}–${hm(t + BIN)}`, rows: [b ? { v: num(b.n), l: 'bicicletas a entrar', c: COLORS.second } : { v: '—', l: t >= now ? 'ainda não aconteceu' : 'à espera de dados', c: COLORS.second }] };
+      return { head: `${hm(t)}–${hm(t + BIN)}`, rows: [b ? { v: num(b.n), l: tx`bicicletas a entrar`, c: COLORS.second } : { v: '—', l: t >= now ? tx`ainda não aconteceu` : tx`à espera de dados`, c: COLORS.second }] };
     },
   };
   return el._model;
@@ -269,10 +270,10 @@ export function plan(el, doors) {
   for (const [x0, x1] of [[50, 182], [218, 350]]) {
     for (const yy of [88, 124, 224, 260]) for (let x = x0; x + 26 <= x1; x += 34) stands += `<rect class="stand" x="${x}" y="${yy}" width="26" height="22" rx="2"/>`;
   }
-  let s = '<svg viewBox="0 0 540 372" role="img" aria-label="Planta do recinto com as três portas e os seus contadores">';
+  let s = `<svg viewBox="0 0 540 372" role="img" aria-label="${tx`Planta do recinto com as três portas e os seus contadores`}">`;
   s += '<path class="wall" d="M185 62H36a6 6 0 0 0-6 6v244a6 6 0 0 0 6 6h149M215 318h149a6 6 0 0 0 6-6V205M370 175V68a6 6 0 0 0-6-6H215"/>';
   s += stands;
-  s += '<text class="label" x="200" y="194" text-anchor="middle">Pavilhão 2</text>';
+  s += `<text class="label" x="200" y="194" text-anchor="middle">${EVENT.place}</text>`;
   for (const d of doors) {
     const p = PLAN_DOORS[d.id];
     s += `<g class="door" data-door="${d.id}"><circle class="ring" cx="${p.x}" cy="${p.y}" r="9"/><circle class="dot" cx="${p.x}" cy="${p.y}" r="8"/>`;
@@ -290,7 +291,7 @@ export function plan(el, doors) {
         g.classList.toggle('stale', st.stale);
         g.classList.toggle('late', !st.stale && late.has(st.door.id));
         n.classList.toggle('bad', st.stale);
-        n.textContent = st.stale ? `sem dados desde ${hm(st.last)}` : late.has(st.door.id) ? `atrasada, último dado ${hm(st.last)}` : `↑ ${num(st.in)}  ↓ ${num(st.out)}`;
+        n.textContent = st.stale ? tx`sem dados desde ${hm(st.last)}` : late.has(st.door.id) ? tx`atrasada, último dado ${hm(st.last)}` : `↑ ${num(st.in)}  ↓ ${num(st.out)}`;
         if (pulses[st.door.id] !== undefined && pulses[st.door.id] !== st.pulse) {
           g.classList.remove('pulse');
           void g.getBoundingClientRect(); // restart the animation

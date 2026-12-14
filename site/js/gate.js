@@ -3,6 +3,7 @@
 // so it can be bypassed. There is no data behind it: every number on the page is invented.
 import { LOGIN } from './config.js';
 import { digest } from './login.js';
+import { justChanged, tx } from './i18n.js';
 
 const KEY = 'eco.login';
 const SPLASH = 2100; // ms on screen for who is already in: the drawing in app.css takes about as long
@@ -51,12 +52,14 @@ export function enter(start) {
     start(gone, demo);
     return gone;
   };
+  const again = justChanged(); // the language was just changed: the splash does not play again
+  if (again) $('#gate').classList.add('still');
   turnWords();
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch { /* storage blocked: asks on every visit */ }
   if (saved === LOGIN.hash) {
     const painted = performance.getEntriesByType('paint')[0]?.startTime ?? performance.now(); // a slow download counts as splash
-    open(Math.max(0, painted + SPLASH - performance.now()));
+    open(again ? 0 : Math.max(0, painted + SPLASH - performance.now()));
     return;
   }
 
@@ -74,9 +77,9 @@ export function enter(start) {
         open(0);
         return;
       }
-      error.textContent = 'Utilizador ou palavra-passe errados.';
+      error.textContent = tx`Utilizador ou palavra-passe errados.`;
     } catch {
-      error.textContent = 'Este navegador não conseguiu verificar o login. Experimenta atualizá-lo ou usar outro.';
+      error.textContent = tx`Este navegador não conseguiu verificar o login. Experimenta atualizá-lo ou usar outro.`;
     }
     error.hidden = false;
     button.disabled = false;

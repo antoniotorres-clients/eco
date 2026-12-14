@@ -3,6 +3,9 @@
 // demos of Field Viewer and Bici Viewer (kobo-viewer, demo.js). Its markup is built here, so it exists only in the demo.
 // During the visit the clock stands still at a moment that shows every story of the day; it runs again at the end.
 
+import { tx } from './i18n.js';
+import './demo-en.js'; // its English texts, added before the stops below are read
+
 const $ = (s) => document.querySelector(s);
 const CONTACT = ['hello', 'antoniotorres.eu'].join('@'); // joined here, so that simple address collectors miss it
 const GAP = 24; // between the lit area and the card, where the dot rests
@@ -11,26 +14,26 @@ const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 // `at` is what the stop lights, or the element inside it with `card` (the card around it); none: the dot waits above
 // the strip.
 export const STOPS = [
-  { title: 'Uma feira com lotação máxima',
-    text: 'A Feira de Primavera ocupa o Pavilhão 2 e não pode ter mais de 2 000 pessoas lá dentro. A organização quer saber, a cada momento, quantas estão no recinto, sem ninguém a contar à porta. As três portas já têm contadores Eco-Counter, e este painel lê-os através da API Eco-Visio. A feira e os números são inventados.' },
-  { at: '.herofig', title: 'Quantas estão lá dentro',
-    text: 'Entradas menos saídas desde a abertura, comparadas com a lotação. As duas marcas no medidor são os limiares de alerta, 70% e 90%.' },
-  { at: '.clockbar', title: 'O relógio e o atraso',
-    text: 'O relógio corre a ×60, um minuto por segundo, para mostrar o dia inteiro em poucos minutos. Os contadores não enviam ao segundo: juntam as passagens e enviam de tempos a tempos. No fim da visita, muda o envio para "a cada hora" e vê o painel ficar para trás. É o atraso que decide se isto serve.' },
-  { at: 'nav.areas', title: 'Seis secções',
-    text: 'Agora, Ao longo do dia, Portas, Como chegam, Passagens e Como funciona. O menu fica sempre à mão.' },
-  { at: '#occChart', card: true, title: 'O dia e a faixa amarela',
-    text: 'A lotação de 15 em 15 minutos desde a abertura. A faixa amarela é o tempo à espera dos próximos dados. O botão Tabela mostra os mesmos números em linhas.' },
-  { at: '#alerts', card: true, title: 'Alertas',
-    text: 'Lotação a 70% e a 90%, porta parada e estacionamento de bicicletas quase cheio. O servidor calcula-os a cada minuto, e ninguém precisa de estar a olhar para o gráfico.' },
-  { at: '#portas .g', title: 'Uma porta parada salta à vista',
-    text: 'A Porta Sul não envia dados desde as 16:09. A planta e a tabela mostram a hora do último dado de cada contador. Quando a porta volta, chega tudo o que ficou para trás.' },
-  { at: '#modos .g', title: 'A pé ou de bicicleta',
-    text: 'Os contadores separam peões de bicicletas sem trabalho adicional. O estacionamento estima as bicicletas que ainda estão no recinto.' },
-  { at: '#passagens .g', title: 'Passagem a passagem',
-    text: 'Os contadores mais completos dão a hora ao segundo, o sentido e a velocidade das bicicletas. Ao lado vê-se quando chegou cada envio.' },
-  { at: '#funciona', title: 'O que dá e o que não dá', last: true,
-    text: 'O que já se faz com pouco esforço, as condições e o próximo passo: um teste de um dia com contadores reais. Agora é contigo: mexe em tudo, aqui não estragas nada.' },
+  { title: tx`Uma feira com lotação máxima`,
+    text: tx`A Feira de Primavera ocupa o Pavilhão 2 e não pode ter mais de 2 000 pessoas lá dentro. A organização quer saber, a cada momento, quantas estão no recinto, sem ninguém a contar à porta. As três portas já têm contadores Eco-Counter, e este painel lê-os através da API Eco-Visio. A feira e os números são inventados.` },
+  { at: '.herofig', title: tx`Quantas estão lá dentro`,
+    text: tx`Entradas menos saídas desde a abertura, comparadas com a lotação. As duas marcas no medidor são os limiares de alerta, 70% e 90%.` },
+  { at: '.clockbar', title: tx`O relógio e o atraso`,
+    text: tx`O relógio corre a ×60, um minuto por segundo, para mostrar o dia inteiro em poucos minutos. Os contadores não enviam ao segundo: juntam as passagens e enviam de tempos a tempos. No fim da visita, muda o envio para "a cada hora" e vê o painel ficar para trás. É o atraso que decide se isto serve.` },
+  { at: 'nav.areas', title: tx`Seis secções`,
+    text: tx`Agora, Ao longo do dia, Portas, Como chegam, Passagens e Como funciona. O menu fica sempre à mão.` },
+  { at: '#occChart', card: true, title: tx`O dia e a faixa amarela`,
+    text: tx`A lotação de 15 em 15 minutos desde a abertura. A faixa amarela é o tempo à espera dos próximos dados. O botão Tabela mostra os mesmos números em linhas.` },
+  { at: '#alerts', card: true, title: tx`Alertas`,
+    text: tx`Lotação a 70% e a 90%, porta parada e estacionamento de bicicletas quase cheio. O servidor calcula-os a cada minuto, e ninguém precisa de estar a olhar para o gráfico.` },
+  { at: '#portas .g', title: tx`Uma porta parada salta à vista`,
+    text: tx`A Porta Sul não envia dados desde as 16:09. A planta e a tabela mostram a hora do último dado de cada contador. Quando a porta volta, chega tudo o que ficou para trás.` },
+  { at: '#modos .g', title: tx`A pé ou de bicicleta`,
+    text: tx`Os contadores separam peões de bicicletas sem trabalho adicional. O estacionamento estima as bicicletas que ainda estão no recinto.` },
+  { at: '#passagens .g', title: tx`Passagem a passagem`,
+    text: tx`Os contadores mais completos dão a hora ao segundo, o sentido e a velocidade das bicicletas. Ao lado vê-se quando chegou cada envio.` },
+  { at: '#funciona', title: tx`O que dá e o que não dá`, last: true,
+    text: tx`O que já se faz com pouco esforço, as condições e o próximo passo: um teste de um dia com contadores reais. Agora é contigo: mexe em tudo, aqui não estragas nada.` },
 ];
 
 const visit = { step: 0, at: null, flight: null, clock: null };
@@ -123,11 +126,11 @@ function show(step) {
   const { title, text, last } = STOPS[step];
   $('#visitTitle').textContent = title;
   $('#visitText').textContent = text;
-  $('#visitCount').textContent = `${step + 1} de ${STOPS.length}`;
+  $('#visitCount').textContent = tx`${step + 1} de ${STOPS.length}`;
   $('#visit .democontact').hidden = !last;
   $('#visitBack').hidden = !step;
   $('#visitSkip').hidden = !!last;
-  $('#visitNext').textContent = last ? 'Explorar' : 'Seguinte';
+  $('#visitNext').textContent = last ? tx`Explorar` : tx`Seguinte`;
   moveTo(place(true), true);
   $('#visitNext').focus({ preventScroll: true });
 }
@@ -155,11 +158,11 @@ function build() {
   const named = (node, id) => Object.assign(node, { id });
   const words = el('div');
   words.setAttribute('aria-live', 'polite');
-  words.append(named(el('h2'), 'visitTitle'), named(el('p'), 'visitText'), contact('Gostavas de experimentar?'));
+  words.append(named(el('h2'), 'visitTitle'), named(el('p'), 'visitText'), contact(tx`Gostavas de experimentar?`));
   const foot = el('div', 'tourfoot');
-  foot.append(named(el('span'), 'visitCount'), named(button('textbtn', 'Saltar', () => dialog.close()), 'visitSkip'),
-    named(button('textbtn', 'Anterior', () => show(visit.step - 1)), 'visitBack'),
-    named(button('btn primary', 'Seguinte', () => (STOPS[visit.step].last ? dialog.close() : show(visit.step + 1))), 'visitNext'));
+  foot.append(named(el('span'), 'visitCount'), named(button('textbtn', tx`Saltar`, () => dialog.close()), 'visitSkip'),
+    named(button('textbtn', tx`Anterior`, () => show(visit.step - 1)), 'visitBack'),
+    named(button('btn primary', tx`Seguinte`, () => (STOPS[visit.step].last ? dialog.close() : show(visit.step + 1))), 'visitNext'));
   strip.append(words, foot);
   dialog.append(el('div', 'lit'), trail, dot, strip);
   dialog.addEventListener('keydown', (e) => {
@@ -194,13 +197,13 @@ export async function prepareDemo(gone, clock) {
   visit.clock = clock;
   document.body.classList.add('demoing'); // not "demo": that is the header's badge
   const inside = el('div', 'wrap');
-  inside.append(el('span', null, 'Demonstração com dados fictícios'), button('textbtn', 'Rever a visita', startVisit),
-    button('textbtn', 'Sair', () => location.reload()));
+  inside.append(el('span', null, tx`Demonstração com dados fictícios`), button('textbtn', tx`Rever a visita`, startVisit),
+    button('textbtn', tx`Sair`, () => location.reload()));
   const bar = el('aside', 'demobar');
-  bar.setAttribute('aria-label', 'Demonstração');
+  bar.setAttribute('aria-label', tx`Demonstração`);
   bar.append(inside);
   document.body.prepend(bar);
-  $('footer .wrap').append(contact('Queres usar isto no teu evento?'));
+  $('footer .wrap').append(contact(tx`Queres usar isto no teu evento?`));
   clock.stop();
   await gone;
   startVisit();
