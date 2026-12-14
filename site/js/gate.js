@@ -24,6 +24,23 @@ function clear(ms) {
   });
 }
 
+// The word under the name turns while the splash shows (.at-turn in app.css), unless motion is reduced.
+const TURN = 2600; // ms per word
+function turnWords() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (const box of document.querySelectorAll('#gate .at-turn')) {
+    const words = [...box.children];
+    let at = 0;
+    const timer = setInterval(() => {
+      if ($('#gate').hidden) return clearInterval(timer);
+      box.classList.add('turned');
+      words[at].className = 'off';
+      at = (at + 1) % words.length;
+      words[at].className = 'on';
+    }, TURN);
+  }
+}
+
 // Runs start(gone, demo) once the visitor is in. The page starts behind the splash, so the splash delays nothing;
 // "gone" is for what must wait for it. The browser remembers the hash, so new credentials ask everyone again. "demo"
 // is true for who came in through "Vê a demonstração": nothing is remembered, and a reload asks again.
@@ -34,6 +51,7 @@ export function enter(start) {
     start(gone, demo);
     return gone;
   };
+  turnWords();
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch { /* storage blocked: asks on every visit */ }
   if (saved === LOGIN.hash) {
