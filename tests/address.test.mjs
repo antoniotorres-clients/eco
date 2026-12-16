@@ -56,6 +56,9 @@ test('without session storage the page stays rather than risk a loop', () => {
 test('the title and the share preview say Eco at the public address', () => {
   assert.match(page, /<title>Eco<\/title>/);
   assert.match(page, /<meta property="og:url" content="https:\/\/antoniotorres\.eu\/eco\/">/);
-  assert.match(page, /<meta property="og:title" content="Eco">/);
+  assert.match(page, /<meta property="og:title" content="Eco - Lotação de eventos em tempo real\.">/);
+  assert.match(page, /<link rel="canonical" href="https:\/\/antoniotorres\.eu\/eco\/">/);
+  assert.match(page, /<meta property="og:image" content="https:\/\/antoniotorres\.eu\/eco\/og-image\.png">/);
+  assert.match(page, /<meta name="twitter:card" content="summary_large_image">/);
   assert.doesNotMatch(page, /Viewer/);
 });
