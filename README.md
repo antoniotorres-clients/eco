@@ -1,7 +1,7 @@
-# Eco Viewer
+# Eco
 
-A client demo of real-time event counting and occupancy, published at `https://antoniotorres.eu/eco-viewer/`,
-next to Field Viewer and Bici Viewer. It shows what a fair or exhibition organiser could see today, with little
+A client demo of real-time event counting and occupancy, published at `https://antoniotorres.eu/eco/`, next to Field
+and Bici. It shows what a fair or exhibition organiser could see today, with little
 effort, from Eco-Counter counters read through the Eco-Visio API v2: people inside against capacity, arrival pace,
 the day curve with the transmission delay, alerts, per-door counts, travel modes, bicycle parking and individual
 passages.
@@ -10,8 +10,8 @@ Everything on the page is invented: the fair, the doors and every number. A seed
 with an accelerated clock, and the page computes everything only from the data the counters have "sent" so far.
 The page never calls the Eco-Visio API.
 
-The idea, the API analysis and its open questions live in the local `eco` repository
-(`ideas/event-monitoring/`).
+The idea, the API analysis and its open questions live in the private `hub` repository (`ideas/eco/event-monitoring/`):
+they summarise documentation read behind a sign-in, so they are never published here.
 
 ## Layout
 
@@ -24,9 +24,9 @@ The idea, the API analysis and its open questions live in the local `eco` reposi
 | `site/js/gate.js`, `login.js`, `config.js` | Splash and login screen; only a salted hash of the login is committed |
 | `site/js/visit.js` | The demo for visitors without the login: "Vê a demonstração" opens the dashboard with a guided visit |
 | `site/js/i18n.js`, `en.js`, `demo-en.js` | The language: Portuguese texts stay in the page and in the code as ``tx`...` ``; `en.js` and `demo-en.js` hold their English, and `tests/i18n.test.mjs` fails on a missing one |
-| `site/css/app.css` | The Field Viewer visual system, in green |
+| `site/css/app.css` | The visual system of Field and Bici, in green |
 | `site/vendor/lato/` | Lato v25, unmodified files under the SIL OFL, so the page contacts no third party |
-| `worker/site.js` | Cloudflare Worker that serves the GitHub Pages files at `antoniotorres.eu/eco-viewer` |
+| `worker/site.js` | Cloudflare Worker that serves the GitHub Pages files at `antoniotorres.eu/eco` and moves `/eco-viewer` on to it |
 | `tools/login-hash.mjs` | Prints a new login hash |
 | `tests/` | Smoke test and unit tests (`node --test`) |
 
@@ -42,16 +42,22 @@ No dependencies to install: Node 22 runs the tests.
 
 ## Deploy
 
-1. GitHub: repository `antoniotorres-clients/eco-viewer`, public (Pages on the Free plan needs it; the repository holds
-   no data or secrets). Settings, Pages, Source: GitHub Actions. A push to `main` runs `deploy.yml`, which publishes
-   `site/` to `https://antoniotorres-clients.github.io/eco-viewer/`.
-2. Cloudflare, zone `antoniotorres.eu`: Workers and Pages, create a Worker (for example `eco-viewer-site`), paste
-   `worker/site.js`, deploy. Then add two routes to it: `antoniotorres.eu/eco-viewer` and `antoniotorres.eu/eco-viewer/*`.
-3. Check `https://antoniotorres.eu/eco-viewer/`: the splash, the login, then the dashboard; and "Vê a demonstração", which
-   opens the dashboard with the guided visit.
+1. GitHub: repository `antoniotorres-clients/eco-viewer` (to be renamed `eco`), public (Pages on the Free plan needs
+   it; the repository holds no data or secrets). Settings, Pages, Source: GitHub Actions. A push to `main` runs
+   `deploy.yml`, which publishes `site/` to `https://antoniotorres-clients.github.io/<repository>/`.
+2. Cloudflare, zone `antoniotorres.eu`: Workers and Pages, the Worker of this page; paste `worker/site.js`, deploy.
+   Its routes: `antoniotorres.eu/eco` and `antoniotorres.eu/eco/*`, and the old address `antoniotorres.eu/eco-viewer` and
+   `antoniotorres.eu/eco-viewer/*`. Never remove the old routes: links shared before use them. Each route must name the
+   Worker; "Workers are disabled on this route" means it serves nothing.
+3. Check `https://antoniotorres.eu/eco/`: the splash, the login, then the dashboard; and "Vê a demonstração", which
+   opens the dashboard with the guided visit. `https://antoniotorres.eu/eco-viewer/` answers 302 to `/eco/`.
 
-The GitHub Pages address moves visitors on to `antoniotorres.eu/eco-viewer/` (script `address` in `index.html`), so
-set up the Worker route right after the first deploy.
+The Worker asks GitHub Pages at `/eco-viewer` first and at `/eco` when that answers 404, so the repository can be
+renamed with no gap (GitHub Pages does not redirect after a rename). The old address moves on with a 302 while the
+change is recent; a browser keeps a 301 for ever, which would loop if the change were reverted.
+
+The GitHub Pages address moves visitors on to `antoniotorres.eu/eco/` (script `address` in `index.html`), so set up the
+Worker routes right after the first deploy.
 
 ## Login
 

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Eco Viewer</title>
+<title>Eco</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<!-- The public address is antoniotorres.eu/eco-viewer/ (worker/site.js serves these files there): GitHub Pages only
-     publishes them, so a visit to its address moves on. Once per tab: if the address ever leads back here, the page
-     stays instead of bouncing between the two. -->
+<!-- The public address is antoniotorres.eu/eco/ (worker/site.js serves these files there): GitHub Pages only publishes
+     them, at /eco-viewer/ and, once the repository is renamed, at /eco/, so a visit to its address moves on. Once per
+     tab: if the address ever leads back here, the page stays instead of bouncing between the two. -->
 <script id="address">
 (function (loc, store) {
   if (loc.hostname !== 'antoniotorres-clients.github.io') return;
@@ -16,12 +16,12 @@
     if (store.getItem('eco.moved')) return;
     store.setItem('eco.moved', '1');
   } catch (e) { return; }
-  loc.replace('https://antoniotorres.eu' + loc.pathname + loc.search + loc.hash);
+  loc.replace('https://antoniotorres.eu/eco' + loc.pathname.replace(/^\/(eco-viewer|eco)(?=\/|$)/, '') + loc.search + loc.hash);
 })(location, sessionStorage);
 </script>
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://antoniotorres.eu/eco-viewer/">
-<meta property="og:title" content="Eco Viewer">
+<meta property="og:url" content="https://antoniotorres.eu/eco/">
+<meta property="og:title" content="Eco">
 <meta property="og:description" content="Contagem e lotação de eventos em tempo real">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="vendor/lato/lato.css">
@@ -32,11 +32,10 @@
 <!-- The splash, on every load, with the login for who is not in yet. While the body is "locked" only this shows
      (app.css). gate.js opens it. The fields have no name, so the browser can never put them in an address.
      The drawing: one route from the entrance past the fair and the crowd to the exit, on plain paper. The bar on top,
-     the rule and the label under the name are the antoniotorres.eu brand layer (app.css), as in Field Viewer and Bici
-     Viewer. -->
+     the rule and the label under the name are the antoniotorres.eu brand layer (app.css), as in Field and Bici. -->
 <section class="gate" id="gate" aria-labelledby="gateName"
   style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .28 0 0 0 0 .36 0 0 0 0 .24 .7 0 0 0 -.27'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23g)'/%3E%3C/svg%3E&quot;)">
-  <div class="at-bar"><span class="at-sign">antoniotorres.eu<span>/eco-viewer</span></span>
+  <div class="at-bar"><span class="at-sign">antoniotorres.eu<span>/eco</span></span>
     <div class="gatelang" role="group" aria-label="Idioma"><button class="textbtn" type="button" data-lang="pt" title="Português">PT</button><button class="textbtn" type="button" data-lang="en" title="English">EN</button></div>
   </div>
   <div class="land">
@@ -49,7 +48,7 @@
   </svg>
   </div>
   <div class="gatebox">
-    <p class="gatename" id="gateName"><i aria-hidden="true"></i><span>Eco Viewer</span></p>
+    <p class="gatename" id="gateName"><i aria-hidden="true"></i><span>Eco</span></p>
     <div class="at-rule"></div>
     <p class="gatetag"><span class="at-label">Comunicação e dados em tempo real</span>
       <span class="at-turn"><span class="on">lotação</span><span>entradas e saídas</span><span>alertas</span></span></p>
@@ -69,7 +68,7 @@
 
 <header class="top">
   <div class="wrap">
-    <div class="brand"><i aria-hidden="true"></i><div><b>Eco Viewer</b><span>Contagem e lotação de eventos em tempo real</span></div></div>
+    <div class="brand"><i aria-hidden="true"></i><div><b>Eco</b><span>Contagem e lotação de eventos em tempo real</span></div></div>
     <span class="demo" title="Os números desta página são inventados">Demonstração com dados fictícios</span>
     <button class="textbtn leave" id="leaveBtn" type="button">Sair</button>
   </div>
@@ -263,7 +262,7 @@
 
 <footer>
   <div class="wrap">
-    <p><b>Eco Viewer</b> · demonstração com dados fictícios</p>
+    <p><b>Eco</b> · demonstração com dados fictícios</p>
     <p>Base técnica: documentação da API Eco-Visio v2, lida a 14 de dezembro de 2026. Limites: 50 pedidos por minuto, 2 em simultâneo.</p>
   </div>
 </footer>

@@ -1,4 +1,4 @@
-// The language of the page, as in Field Viewer and Bici Viewer (kobo-viewer, i18n.js). The Portuguese texts stay where
+// The language of the page, as in Field and Bici (kobo-viewer, i18n.js). The Portuguese texts stay where
 // they are used, in index.html and in the code as tx`...`, and are the keys of one dictionary per language (en.js; the
 // demo visit's texts are in demo-en.js). tests/i18n.test.mjs fails when a text has no translation.
 // The language is fixed while the page is open: changing it reloads the page.
