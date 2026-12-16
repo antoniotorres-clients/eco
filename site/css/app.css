@@ -1,4 +1,4 @@
-/* Eco Viewer. The visual system of Field Viewer and Bici Viewer (kobo-viewer): Lato, warm whites and beiges, square
+/* Eco. The visual system of Field and Bici (kobo-viewer): Lato, warm whites and beiges, square
    cards, a yellow dot as the family mark. Eco's own colour is green; charts use green and blue, checked for colour
    blindness. Status colours (amber, red) are kept for alerts only. */
 :root {
@@ -21,7 +21,7 @@ button, input, select { font: inherit; color: inherit; }
 .muted { color: var(--ink-2); }
 
 /* ---------- antoniotorres.eu brand layer ----------
-   The same block heads the stylesheet of Field Viewer and Bici Viewer (kobo-viewer) and of Eco Viewer (eco-viewer):
+   The same block heads the stylesheet of Field and Bici (kobo-viewer) and of Eco (this repository):
    copied, not shared, so the products stay apart. Change it in both repositories together. Each page brings its own
    colours; the brand is the ink, the hairlines, the small tracked labels, the yellow dot and the way things arrive:
    content rises into place, a rule draws itself, one word turns (inspired by upnorthgroup.eu). */
@@ -330,7 +330,7 @@ input.in:focus { border-color: var(--taupe); outline: none; box-shadow: 0 0 0 2p
 footer { margin-top: 60px; padding: 24px 0 40px; border-top: 1px solid var(--beige); font-size: 13px; color: var(--ink-2); }
 footer p { margin: 0 0 4px; }
 
-/* the demo (visit.js): its bar, its footer line, and its visit, as in Field Viewer and Bici Viewer: a lit area, the
+/* the demo (visit.js): its bar, its footer line, and its visit, as in Field and Bici: a lit area, the
    logo's dot with its trail, and one dark card as a strip at the bottom, so that it never looks like part of the page */
 .demobar { background: var(--yellow-2); font-size: 13px; }
 .demobar .wrap { display: flex; align-items: center; gap: 20px; min-height: 36px; }

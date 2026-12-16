@@ -1,6 +1,6 @@
 // The demo for visitors without the login, opened from the login screen (gate.js): the same dashboard, with a guided
 // visit. The yellow dot of the logo walks the page and stops where each card of the visit talks about, as in the
-// demos of Field Viewer and Bici Viewer (kobo-viewer, demo.js). Its markup is built here, so it exists only in the demo.
+// demos of Field and Bici (kobo-viewer, demo.js). Its markup is built here, so it exists only in the demo.
 // During the visit the clock stands still at a moment that shows every story of the day; it runs again at the end.
 
 import { tx } from './i18n.js';
@@ -55,7 +55,7 @@ function button(cls, text, run) {
 function contact(text) {
   const line = el('p', 'democontact', `${text} `);
   const link = el('a', null, CONTACT);
-  link.href = `mailto:${CONTACT}?subject=${encodeURIComponent('Eco Viewer')}`;
+  link.href = `mailto:${CONTACT}?subject=${encodeURIComponent('Eco')}`;
   line.append(link);
   return line;
 }
@@ -92,7 +92,7 @@ function place(scroll) {
   return { x: Math.max(strip.left, left) + 34, y: bottom };
 }
 
-// The dot follows a curve and leaves a line behind, as in Field Viewer and Bici Viewer (kobo-viewer, tour.js).
+// The dot follows a curve and leaves a line behind, as in Field and Bici (kobo-viewer, tour.js).
 function drawFlight(dot, line, from, to) {
   const bend = Math.min(140, Math.hypot(to.x - from.x, to.y - from.y) / 3);
   const third = (to.x - from.x) / 3;

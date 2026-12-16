@@ -1,4 +1,4 @@
-// The page in English (en-GB), as in Field Viewer and Bici Viewer (kobo-viewer, tests/i18n.test.mjs): every text has a
+// The page in English (en-GB), as in Field and Bici (kobo-viewer, tests/i18n.test.mjs): every text has a
 // translation, and the language changes the words and the number format, never the figures of the day.
 // All data is invented.
 import test from 'node:test';
@@ -13,7 +13,7 @@ const ALL = { ...EN, ...DEMO_EN };
 
 /* ---------- the texts ---------- */
 // The same in every language.
-const NAMES = new Set(['Eco Viewer', 'antoniotorres.eu', '/eco-viewer', 'Português', 'English', 'PT', 'EN', 'Eco-Visio', 'Eco-Counter', 'API']);
+const NAMES = new Set(['Eco', 'antoniotorres.eu', '/eco', 'Português', 'English', 'PT', 'EN', 'Eco-Visio', 'Eco-Counter', 'API']);
 const decode = (s) => s.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 
 function pageTexts() {
