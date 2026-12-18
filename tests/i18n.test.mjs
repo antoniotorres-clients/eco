@@ -1,6 +1,6 @@
 // The page in English (en-GB), as in Field and Bici (kobo-viewer, tests/i18n.test.mjs): every text has a
 // translation, and the language changes the words and the number format, never the figures of the day.
-// All data is invented.
+// All data is fictional.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';

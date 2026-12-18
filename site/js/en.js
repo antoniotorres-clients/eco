@@ -13,8 +13,8 @@ export const EN = {
   'Ainda não tens conta?': 'No account yet?',
   'Vê a demonstração': 'See the demo',
   'Contagem e lotação de eventos em tempo real': 'Event counting and occupancy in real time',
-  'Os números desta página são inventados': 'The numbers on this page are invented',
-  'Demonstração com dados fictícios': 'Demo with invented data',
+  'Os números desta página são fictícios': 'The numbers on this page are fictional',
+  'Demonstração com dados fictícios': 'Demo with fictional data',
   'Sair': 'Log out',
 
   /* ---------- index.html: hero and controls ---------- */
@@ -119,15 +119,15 @@ export const EN = {
   'Próximo passo: teste de um dia': 'Next step: a one-day test',
   'Num local com contadores direcionais, medir várias vezes a diferença entre o último dado recebido e a hora atual. Se ficar abaixo de 15 a 30 minutos, avança-se para o painel com dados reais.': 'At a site with directional counters, measure several times the gap between the last data received and the current time. If it stays under 15 to 30 minutes, move on to the dashboard with real data.',
   'Nesta demonstração': 'In this demo',
-  'A feira, as portas e todos os números são inventados. O relógio corre mais depressa para mostrar um dia inteiro em poucos minutos. Muda o envio dos contadores, na barra escura, para ver como o atraso muda o que o painel sabe.': 'The fair, the gates and every number are invented. The clock runs faster to show a whole day in a few minutes. Change the counter sends, in the dark bar, to see how the delay changes what the dashboard knows.',
-  '· demonstração com dados fictícios': '· demo with invented data',
+  'A feira, as portas e todos os números são fictícios. O relógio corre mais depressa para mostrar um dia inteiro em poucos minutos. Muda o envio dos contadores, na barra escura, para ver como o atraso muda o que o painel sabe.': 'The fair, the gates and every number are fictional. The clock runs faster to show a whole day in a few minutes. Change the counter sends, in the dark bar, to see how the delay changes what the dashboard knows.',
+  '· demonstração com dados fictícios': '· demo with fictional data',
   'Base técnica: documentação da API Eco-Visio v2, lida a 14 de dezembro de 2026. Limites: 50 pedidos por minuto, 2 em simultâneo.': 'Technical basis: the Eco-Visio API v2 documentation, read on 14 December 2026. Limits: 50 requests per minute, 2 at a time.',
 
   /* ---------- gate.js ---------- */
   'Utilizador ou palavra-passe errados.': 'Wrong user or password.',
   'Este navegador não conseguiu verificar o login. Experimenta atualizá-lo ou usar outro.': 'This browser could not check the login. Try updating it or using another one.',
 
-  /* ---------- sim.js: the invented fair and its alerts ---------- */
+  /* ---------- sim.js: the fictional fair and its alerts ---------- */
   'Feira de Primavera': 'Spring Fair',
   'Pavilhão 2': 'Hall 2',
   'Sábado': 'Saturday',

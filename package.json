@@ -2,7 +2,7 @@
   "name": "eco",
   "version": "0.1.0",
   "private": true,
-  "description": "Eco: a client demo of real-time event counting and occupancy from Eco-Counter counters",
+  "description": "Real-time event occupancy demo",
   "type": "module",
   "engines": {
     "node": ">=22"

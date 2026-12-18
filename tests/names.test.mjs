@@ -1,4 +1,4 @@
-// Names that never change (the hub README, "Names that never change"): browsers keep the login, the language and the
+// Names that never change (the private hub, "Names that never change"): browsers keep the login, the language and the
 // once-per-tab move under them, so renaming one loses what is already there, with no error. The page may be renamed;
 // these may not. If one of these assertions fails, the change is wrong, not the test.
 import { test } from 'node:test';

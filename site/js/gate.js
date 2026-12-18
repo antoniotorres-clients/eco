@@ -1,6 +1,6 @@
 // The splash, shown on every load, and the login screen that is part of it (as in Field and Bici).
 // The login keeps passers-by out of the demo, and nothing more: this code is public and runs in the visitor's browser,
-// so it can be bypassed. There is no data behind it: every number on the page is invented.
+// so it can be bypassed. There is no data behind it: every number on the page is fictional.
 import { LOGIN } from './config.js';
 import { digest } from './login.js';
 import { justChanged, tx } from './i18n.js';
