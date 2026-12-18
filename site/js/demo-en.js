@@ -5,8 +5,8 @@ import { addTexts } from './i18n.js';
 export const DEMO_EN = {
   /* ---------- the stops ---------- */
   'Uma feira com lotação máxima': 'A fair with a maximum capacity',
-  'A Feira de Primavera ocupa o Pavilhão 2 e não pode ter mais de 2 000 pessoas lá dentro. A organização quer saber, a cada momento, quantas estão no recinto, sem ninguém a contar à porta. As três portas já têm contadores Eco-Counter, e este painel lê-os através da API Eco-Visio. A feira e os números são inventados.':
-    'The Spring Fair fills Hall 2 and cannot have more than 2,000 people inside. The organisers want to know, at every moment, how many are in, without anyone counting at the door. The three gates already have Eco-Counter counters, and this dashboard reads them through the Eco-Visio API. The fair and the numbers are invented.',
+  'A Feira de Primavera ocupa o Pavilhão 2 e não pode ter mais de 2 000 pessoas lá dentro. A organização quer saber, a cada momento, quantas estão no recinto, sem ninguém a contar à porta. As três portas já têm contadores Eco-Counter, e este painel lê-os através da API Eco-Visio. A feira e os números são fictícios.':
+    'The Spring Fair fills Hall 2 and cannot have more than 2,000 people inside. The organisers want to know, at every moment, how many are in, without anyone counting at the door. The three gates already have Eco-Counter counters, and this dashboard reads them through the Eco-Visio API. The fair and the numbers are fictional.',
   'Quantas estão lá dentro': 'How many are inside',
   'Entradas menos saídas desde a abertura, comparadas com a lotação. As duas marcas no medidor são os limiares de alerta, 70% e 90%.':
     'Entries minus exits since the opening, against the capacity. The two marks on the meter are the alert thresholds, 70% and 90%.',

@@ -1,10 +1,10 @@
-// The invented fair day behind the demo, and what a monitoring server would know of it minute by minute.
+// The fictional fair day behind the demo, and what a monitoring server would know of it minute by minute.
 //
 // makeDay() draws the visitors of one Saturday and the passages they leave at the three counters. Monitor replays that
 // day the way the real panel would see it through the Eco-Visio API: each counter sends its data every few minutes,
 // the data shows up shortly after, and everything on the page (occupancy, curves, alerts) is computed only from what
 // has arrived. Pure and seeded, with no DOM, so the page, the tests and every visit see the same day.
-// Nothing here is real data: the fair, the doors and every number are invented.
+// Nothing here is real data: the fair, the doors and every number are fictional.
 
 import { LOCALE, tx } from './i18n.js';
 

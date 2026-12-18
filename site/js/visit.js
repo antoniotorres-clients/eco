@@ -15,7 +15,7 @@ const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 // the strip.
 export const STOPS = [
   { title: tx`Uma feira com lotação máxima`,
-    text: tx`A Feira de Primavera ocupa o Pavilhão 2 e não pode ter mais de 2 000 pessoas lá dentro. A organização quer saber, a cada momento, quantas estão no recinto, sem ninguém a contar à porta. As três portas já têm contadores Eco-Counter, e este painel lê-os através da API Eco-Visio. A feira e os números são inventados.` },
+    text: tx`A Feira de Primavera ocupa o Pavilhão 2 e não pode ter mais de 2 000 pessoas lá dentro. A organização quer saber, a cada momento, quantas estão no recinto, sem ninguém a contar à porta. As três portas já têm contadores Eco-Counter, e este painel lê-os através da API Eco-Visio. A feira e os números são fictícios.` },
   { at: '.herofig', title: tx`Quantas estão lá dentro`,
     text: tx`Entradas menos saídas desde a abertura, comparadas com a lotação. As duas marcas no medidor são os limiares de alerta, 70% e 90%.` },
   { at: '.clockbar', title: tx`O relógio e o atraso`,

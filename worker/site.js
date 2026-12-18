@@ -4,13 +4,12 @@
 // at antoniotorres.eu/eco, so the browser keeps showing antoniotorres.eu. It only serves the public files of the page.
 // It stores nothing and logs nothing.
 //
-// The repository is eco-viewer and becomes eco: GitHub Pages does not redirect after a rename, so each file is asked at
-// the current path first and at the next one when the first answers 404. Either order of rename and paste works.
+// Each file is asked at the first path of PAGES_BASES, then at the next one when that answers 404.
 //
 // The old address /eco-viewer moves on to /eco with the rest of the path, so links shared before keep working: 302 while
 // the change is recent (a browser keeps a 301 for ever, which would loop if it were reverted).
 //
-// Deploy: paste this file into the Worker in the Cloudflare dashboard and add its routes (see README).
+// Deploy: paste this file into the Worker in the Cloudflare dashboard and add its routes.
 
 export const PAGES_ORIGIN = 'https://antoniotorres-clients.github.io';
 export const PAGES_BASES = ['/eco-viewer', '/eco'];

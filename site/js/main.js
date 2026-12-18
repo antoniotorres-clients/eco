@@ -1,4 +1,4 @@
-// The page: the demo clock, and everything drawn from what the monitor knows at that moment of the invented day.
+// The page: the demo clock, and everything drawn from what the monitor knows at that moment of the fictional day.
 import { enter, leave } from './gate.js';
 import { START, SPEED, INTERVAL } from './config.js';
 import { Monitor, makeDay, lastWeek, EVENT, DOORS, BIN, BINS, MIN, at, binEnd, hm, hms, num, pct } from './sim.js';

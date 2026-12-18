@@ -1,4 +1,4 @@
-// The invented day must hold together: what the page shows is only what has arrived, the numbers add up, and the
+// The fictional day must hold together: what the page shows is only what has arrived, the numbers add up, and the
 // story the demo tells (alerts, the silent door, the closing check) happens at the expected moments.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
