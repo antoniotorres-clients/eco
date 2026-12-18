@@ -24,7 +24,7 @@ button, input, select { font: inherit; color: inherit; }
    The same block heads the stylesheet of Field and Bici (kobo-viewer) and of Eco (this repository):
    copied, not shared, so the products stay apart. Change it in both repositories together. Each page brings its own
    colours; the brand is the ink, the hairlines, the small tracked labels, the yellow dot and the way things arrive:
-   content rises into place, a rule draws itself, one word turns (inspired by upnorthgroup.eu). */
+   content rises into place, a rule draws itself, one word turns. */
 :root {
   --at-ink: #3a3633; --at-ink-2: #6f665d; --at-hair: rgba(58, 54, 51, .2);
   --at-dot: #fff100; --at-dot-line: #e3d400;
